@@ -145,6 +145,8 @@ If all of these parts have the same class, that is the result. If not, it is `un
 - The result is about the program that set the code. In `cat missing | grep x`, `cat`
   fails, but the code 1 comes from `grep`, which got no input. The same holds for
   `$(...)` in an argument. Always read standard error as well.
+- `x=$(grep y f)` is read as the result of `grep`. If `x` is a read-only variable, the
+  assignment itself fails with 1, and exitlore does not notice.
 - `echo`, `true` and `:` are assumed to succeed. `echo` can fail when its output is
   closed or the disk is full.
 - PowerShell and cmd.exe are not covered. zsh is parsed as far as its syntax agrees

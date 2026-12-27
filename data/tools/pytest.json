@@ -75,6 +75,12 @@
         "method": "run",
         "runs": [
           {
+            "command": "pytest -q --max-warnings=0 test_a.py",
+            "exit": 4,
+            "version": "pytest: pytest 9.0.2",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
             "command": "pytest -q missing.py",
             "exit": 4,
             "version": "pytest: pytest 9.1.1",
@@ -127,6 +133,7 @@
     }
   ],
   "platform_notes": {
-    "all": "Plugins can change the code."
+    "all": "Plugins can change the code.",
+    "versions": "7.4.4, 8.3.3, 8.4.2 and 9.0.2 do not know --max-warnings and give 4 for it; 9.1.0 and 9.1.1 accept it. The other cases gave the same codes on 7.4.4, 8.3.3, 8.4.2, 9.0.2 and 9.1.1."
   }
 }

@@ -1,5 +1,5 @@
 {
- "description": "Each case runs in an empty temporary folder. \"needs\" lists programs that must be installed. \"rule\" is the data rule that the case proves.",
+ "description": "Each case runs in an empty temporary folder. \"needs\" lists programs that must be installed. \"rule\" is the data rule that the case proves. \"version\" is a regular expression: the case applies only when the version line of the first needed program matches it. Cases that differ by version come in groups that together cover every version.",
  "cases": [
   {
    "rule": "grep-no-match",
@@ -476,7 +476,18 @@
    ],
    "setup": "printf 'import warnings\\ndef test_a(): warnings.warn(\"x\")\\n' > test_a.py",
    "command": "pytest -q --max-warnings=0 test_a.py",
-   "exit": 6
+   "exit": 6,
+   "version": "pytest (?!([1-8]|9\\.0)\\.)"
+  },
+  {
+   "rule": "pytest-usage",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "printf 'import warnings\\ndef test_a(): warnings.warn(\"x\")\\n' > test_a.py",
+   "command": "pytest -q --max-warnings=0 test_a.py",
+   "exit": 4,
+   "version": "pytest ([1-8]|9\\.0)\\."
   },
   {
    "rule": "curl-37",
@@ -584,7 +595,18 @@
    ],
    "setup": "echo 'let x: number = \"a\"' > a.ts",
    "command": "tsc --noEmit a.ts",
-   "exit": 2
+   "exit": 2,
+   "version": "Version (?!7\\.0\\.)"
+  },
+  {
+   "rule": "tsc-skipped",
+   "needs": [
+    "tsc"
+   ],
+   "setup": "echo 'let x: number = \"a\"' > a.ts",
+   "command": "tsc --noEmit a.ts",
+   "exit": 1,
+   "version": "Version 7\\.0\\."
   },
   {
    "rule": "prettier-unformatted",

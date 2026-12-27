@@ -81,5 +81,7 @@
       }
     }
   ],
-  "platform_notes": {}
+  "platform_notes": {
+    "versions": "The truth cases gave the same codes on 23.12.1, 25.1.0 and 26.5.1."
+  }
 }

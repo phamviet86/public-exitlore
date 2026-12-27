@@ -24,10 +24,11 @@ delete environment.BASH_ENV;
 export const installed = (program) =>
   spawnSync('bash', ['-c', 'command -v -- "$1"', 'bash', program], { env: environment }).status === 0;
 
-/** Returns {status, output}, or {skipped} when a needed program is missing. */
-export function runCase({ needs, setup, command }) {
+/** Returns {status, output}, or {skipped} when a program is missing or has another version. */
+export function runCase({ needs, setup, command, version: wanted }) {
   const missing = needs.find((program) => !installed(program));
   if (missing) return { skipped: `${missing} is not installed` };
+  if (wanted && !new RegExp(wanted).test(version(needs[0]))) return { skipped: `for another version than ${version(needs[0])}` };
   const cwd = mkdtempSync(join(tmpdir(), 'exitlore-'));
   // HOME stays: tools such as cargo may be launchers that need it.
   const bash = (script) => spawnSync('bash', ['-c', script], { cwd, env: environment, encoding: 'utf8', input: '', timeout: 240000 });
@@ -45,7 +46,7 @@ export function runCase({ needs, setup, command }) {
 }
 
 const VERSION_ARGUMENTS = { go: 'version', terraform: 'version', dash: null };
-function version(program) {
+export function version(program) {
   if (program === 'dash') return spawnSync('bash', ['-c', "dpkg-query -W -f='dash ${Version}' dash"], { encoding: 'utf8' }).stdout || 'dash';
   const result = spawnSync(program, [VERSION_ARGUMENTS[program] ?? '--version'], { encoding: 'utf8', env: environment });
   const lines = `${result.stdout}${result.stderr}`.split('\n').filter(Boolean);
@@ -62,12 +63,22 @@ function platform() {
   }
 }
 
+function recordedRuns() {
+  const read = (file) => JSON.parse(readFileSync(join(root, 'data', file), 'utf8'));
+  const shell = read('shell.json');
+  const rules = [...toolFiles().flatMap((file) => read(`tools/${file}`).rules), ...read('wrappers.json').wrappers.flatMap((w) => w.rules), ...shell.codes, shell.signals];
+  return new Map(rules.map((rule) => [rule.id, rule.evidence.runs]));
+}
+
 function record() {
   const runs = new Map();
+  const old = recordedRuns();
   for (const item of cases) {
     const seen = runCase(item);
     if (seen.skipped) {
-      console.log(`skipped: ${item.command} (${seen.skipped})`);
+      const kept = old.get(item.rule)?.find((run) => run.command === item.command && run.exit === item.exit);
+      console.log(`skipped: ${item.command} (${seen.skipped})${kept ? `, kept the run with ${kept.version}` : ''}`);
+      if (kept) runs.set(item.rule, [...(runs.get(item.rule) ?? []), kept]);
       continue;
     }
     if (seen.status !== item.exit) throw new Error(`${item.command}: expected ${item.exit}, got ${seen.status}\n${seen.output}`);

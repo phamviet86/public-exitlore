@@ -18,9 +18,10 @@ A few verified rules are worth more than many guessed ones.
    try the ways it can fail with the same code: a missing file, a bad option, a
    syntax error.
 6. Run `node scripts/truth.js --record`. It runs all cases and writes command, code,
-   version and platform into the data. It stops if a code differs. Tools that are
-   not installed keep the evidence `documentation`, so do not commit that change for
-   rules you did not touch.
+   version and platform into the data. It stops if a code differs. Cases for
+   tools that are not installed are skipped and keep the evidence they had.
+   If the code depends on the version, add one case per code, each with a `version`
+   pattern, and record once with each version.
 7. Add vectors to `vectors/vectors.json`, and error codes to `vectors/never-harmless.json`.
 8. Run `npm test` and `node scripts/benchmark.js`.
 

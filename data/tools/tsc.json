@@ -12,7 +12,7 @@
         1
       ],
       "class": "unknown",
-      "meaning": "There were diagnostics and no output was generated. An unknown option, a missing project and no input at all also give 1.",
+      "meaning": "There were diagnostics and no output was generated. An unknown option, a missing project and no input at all also give 1. TypeScript 7.0 also gives 1 for type errors with --noEmit.",
       "next": "Read the diagnostics: \"error TS5...\" and \"error TS18...\" are usually about options or configuration.",
       "docs": "https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/src/compiler/types.ts",
       "evidence": {
@@ -28,6 +28,12 @@
             "command": "tsc -p missing",
             "exit": 1,
             "version": "tsc: Version 6.0.2",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "tsc --noEmit a.ts",
+            "exit": 1,
+            "version": "tsc: Version 7.0.2",
             "platform": "Ubuntu 24.04.5 LTS x64"
           }
         ]
@@ -69,6 +75,6 @@
     }
   ],
   "platform_notes": {
-    "versions": "Checked on 6.0.2, where --noEmit with a type error gives 2. The cited enum is from 5.9.3."
+    "versions": "With --noEmit and a type error, 7.0.1-rc and 7.0.2 give 1; 4.9.5, 5.0.4, 5.4.5, 5.8.3, 5.9.3, 6.0.2, 6.0.3, 7.1.0-beta and 7.1.2 give 2. The 7.0 compiler counts --noEmit as skipped output. The cited enum is from 5.9.3."
   }
 }

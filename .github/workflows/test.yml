@@ -25,7 +25,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - run: node scripts/benchmark.js --check
   truth:
-    # Linters are not installed here, so their cases are reported as skipped.
+    # Uses the tools of the runner image. Cases for tools it lacks are reported as skipped.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

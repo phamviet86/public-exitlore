@@ -69,5 +69,7 @@
       }
     }
   ],
-  "platform_notes": {}
+  "platform_notes": {
+    "versions": "The truth cases gave the same codes on 2.8.8, 3.0.0 and 3.8.1."
+  }
 }

@@ -17,6 +17,7 @@ export const data = load();
 const MAX_SHELL_NESTING = 4;
 // 124 to 127 and everything from 128 up are never reported as an answer.
 const NEVER_ANSWER_FROM = 124;
+const ZSH_KEEPS_STATUS = 'zsh may have stopped at a failed expansion, and then it ends with the code of an earlier command.';
 const SET_FAILED = 'The shell may not know an option given to "set", which ends some shells.';
 
 const inCodes = (codes, exit) =>
@@ -236,9 +237,14 @@ function explicitExit(words, exit) {
 const allWords = (node) => [...(node.assigns ?? []), ...(node.words ?? []), ...(node.redirs ?? []).map((r) => r.word)];
 
 function expansionRisk(node, exit, ctx, globAborts) {
-  if (![1, 2, 127].includes(exit)) return [];
-  const bad = allWords(node).some((w) => w.risk || (w.param && ctx.options.nounset) || (w.glob && globAborts));
-  return bad ? [candidate(null, 'error', 'expansion', 'The shell may have rejected an expansion before the command ran.')] : [];
+  const words = allWords(node);
+  const aborts = words.some((w) => w.risk || (w.param && ctx.options.nounset));
+  if (aborts && ctx.shell === 'zsh') {
+    // zsh stops here and keeps the status of the command before.
+    return [shellCode(null, exit) ?? undecided('expansion', ZSH_KEEPS_STATUS)[0]];
+  }
+  if (![1, 2, 127].includes(exit) || !(aborts || (globAborts && words.some((w) => w.glob)))) return [];
+  return [candidate(null, 'error', 'expansion', 'The shell may have rejected an expansion before the command ran.')];
 }
 
 function redirectRisk(node, exit) {

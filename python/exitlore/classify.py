@@ -13,6 +13,9 @@ from .parser import ParseError, parse
 MAX_SHELL_NESTING = 4
 # 124 to 127 and everything from 128 up are never reported as an answer.
 NEVER_ANSWER_FROM = 124
+ZSH_KEEPS_STATUS = (
+    "zsh may have stopped at a failed expansion, and then it ends with the code of an earlier command."
+)
 SET_FAILED = 'The shell may not know an option given to "set", which ends some shells.'
 ASSIGNMENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
 NUMERIC_FLAG = re.compile(r"-[0-9]+\Z")
@@ -343,11 +346,14 @@ def parts_of(node):
 
 
 def expansion_risk(node, code, ctx, glob_aborts):
-    if code not in (1, 2, 127):
+    words = all_words(node)
+    aborts = any(w.risk or (w.param and ctx.options["nounset"]) for w in words)
+    if aborts and ctx.shell == "zsh":
+        # zsh stops here and keeps the status of the command before.
+        return [shell_code(None, code) or undecided("expansion", ZSH_KEEPS_STATUS)[0]]
+    if code not in (1, 2, 127) or not (aborts or (glob_aborts and any(w.glob for w in words))):
         return []
-    if any(w.risk or (w.param and ctx.options["nounset"]) or (w.glob and glob_aborts) for w in all_words(node)):
-        return [candidate(None, "error", "expansion", "The shell may have rejected an expansion before the command ran.")]
-    return []
+    return [candidate(None, "error", "expansion", "The shell may have rejected an expansion before the command ran.")]
 
 
 def redirect_risk(node, code):

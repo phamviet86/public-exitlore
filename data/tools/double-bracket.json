@@ -76,7 +76,15 @@
       "next": "Fix the expression.",
       "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
       "evidence": {
-        "method": "documentation"
+        "method": "run",
+        "runs": [
+          {
+            "command": "r='('; [[ a =~ $r ]]",
+            "exit": 2,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
       }
     }
   ],

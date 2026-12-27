@@ -92,7 +92,15 @@
       "next": "Check the name and whether this environment has network access.",
       "docs": "https://curl.se/docs/manpage.html",
       "evidence": {
-        "method": "documentation"
+        "method": "run",
+        "runs": [
+          {
+            "command": "curl -s http://no-such-host.invalid",
+            "exit": 6,
+            "version": "curl: curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
       }
     },
     {
@@ -152,7 +160,15 @@
       "next": "Read the message on standard error.",
       "docs": "https://curl.se/docs/manpage.html",
       "evidence": {
-        "method": "documentation"
+        "method": "run",
+        "runs": [
+          {
+            "command": "curl -s -o /no/such/dir/x file:///etc/hosts",
+            "exit": 23,
+            "version": "curl: curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
       }
     },
     {
@@ -165,7 +181,15 @@
       "next": "Read the message on standard error.",
       "docs": "https://curl.se/docs/manpage.html",
       "evidence": {
-        "method": "documentation"
+        "method": "run",
+        "runs": [
+          {
+            "command": "curl -s -T missing http://127.0.0.1:1",
+            "exit": 26,
+            "version": "curl: curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
       }
     },
     {

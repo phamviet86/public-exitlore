@@ -114,7 +114,15 @@
       "next": "Read the reported problems and fix them.",
       "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
       "evidence": {
-        "method": "documentation"
+        "method": "run",
+        "runs": [
+          {
+            "command": "pytest -q --max-warnings=0 test_a.py",
+            "exit": 6,
+            "version": "pytest: pytest 9.1.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
       }
     }
   ],

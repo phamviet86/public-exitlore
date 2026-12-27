@@ -434,6 +434,51 @@
    "exit": 7
   },
   {
+   "rule": "curl-6",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s http://no-such-host.invalid",
+   "exit": 6
+  },
+  {
+   "rule": "curl-23",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s -o /no/such/dir/x file:///etc/hosts",
+   "exit": 23
+  },
+  {
+   "rule": "curl-26",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s -T missing http://127.0.0.1:1",
+   "exit": 26
+  },
+  {
+   "rule": "double-bracket-error",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "r='('; [[ a =~ $r ]]",
+   "exit": 2
+  },
+  {
+   "rule": "pytest-warnings",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "printf 'import warnings\\ndef test_a(): warnings.warn(\"x\")\\n' > test_a.py",
+   "command": "pytest -q --max-warnings=0 test_a.py",
+   "exit": 6
+  },
+  {
    "rule": "curl-37",
    "needs": [
     "curl"

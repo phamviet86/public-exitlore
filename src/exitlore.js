@@ -17,6 +17,7 @@ export const data = load();
 const MAX_SHELL_NESTING = 4;
 // 124 to 127 and everything from 128 up are never reported as an answer.
 const NEVER_ANSWER_FROM = 124;
+const SET_FAILED = 'The shell may not know an option given to "set", which ends some shells.';
 
 const inCodes = (codes, exit) =>
   codes.some((c) => (typeof c === 'number' ? c === exit : c.from <= exit && exit <= c.to));
@@ -226,7 +227,7 @@ function runWords(words, exit, ctx) {
 
 function explicitExit(words, exit) {
   const value = words[1];
-  if (value?.literal && /^[0-9]+$/.test(value.text) && Number(value.text) % 256 !== exit) return [];
+  if (value?.literal && /^[0-9]{1,9}$/.test(value.text) && Number(value.text) % 256 !== exit) return [];
   return undecided('explicit-exit', `The command sets the code itself with "${words[0].text}".`, words[0].text);
 }
 
@@ -325,6 +326,8 @@ function early(node, exit, ctx) {
     const name = words[0].text;
     if (data.shell.explicit_exit.includes(name)) result.push(...explicitExit(words, exit));
     else if (name === 'exec') result.push(...last(node, exit, ctx));
+    // A failing "set" ends dash, for example "set -o pipefail".
+    else if (name === 'set' && exit === 2 && !['bash', 'zsh'].includes(ctx.shell)) result.push(...undecided('shell-state', SET_FAILED, name));
     else if (data.shell.state_changers.includes(name)) {
       const general = shellCode(name, exit);
       result.push(general ?? undecided('shell-state', `${name} can change how the rest of the command runs, or end it.`, name)[0]);
@@ -410,7 +413,7 @@ export function classify(command, exit, options = {}) {
   }
   if (exit === 0) return plain('success', 'success', 'Exit 0. exitlore only explains other codes.');
   const start = {
-    shell: String(options.shell ?? 'bash').split('/').pop(),
+    shell: String(options.shell || 'bash').split('/').pop(),
     options: { pipefail: !!options.pipefail, errexit: !!options.errexit, nounset: !!options.nounset, failglob: false },
     nesting: 0,
   };

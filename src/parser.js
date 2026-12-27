@@ -56,6 +56,10 @@ class Parser {
     return this.src[this.pos + offset] ?? '';
   }
 
+  shown() {
+    return this.end() ? '' : String.fromCodePoint(this.src.codePointAt(this.pos));
+  }
+
   re(regex) {
     regex.lastIndex = this.pos;
     return regex.exec(this.src);
@@ -287,7 +291,7 @@ class Parser {
         this.pos++;
       }
     }
-    if (this.pos === start) this.fail(`unexpected "${this.at() || 'end of command'}"`);
+    if (this.pos === start) this.fail(`unexpected "${this.shown() || 'end of command'}"`);
     word.raw = this.src.slice(start, this.pos);
     if (word.raw === '[') word.glob = false; // the test command, not a pattern
     return word;
@@ -310,7 +314,7 @@ class Parser {
       if (this.end() || this.at() === '\n') continue;
       if (this.at() === ')' || this.has(';;') || this.has(';&')) break;
       if (this.at() === '&') item.background = true;
-      else if (this.at() !== ';') this.fail(`unexpected "${this.at()}"`);
+      else if (this.at() !== ';') this.fail(`unexpected "${this.shown()}"`);
       this.pos++;
     }
     return { type: 'list', items };
@@ -598,7 +602,7 @@ function parseAt(src, depth) {
   const parser = new Parser(src, 0, depth);
   const list = parser.list();
   parser.space();
-  if (!parser.end()) parser.fail(`unexpected "${parser.at()}"`);
+  if (!parser.end()) parser.fail(`unexpected "${parser.shown()}"`);
   if (parser.pending.length) parser.fail('here-document is not closed');
   return list;
 }

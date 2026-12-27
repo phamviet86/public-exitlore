@@ -1,0 +1,303 @@
+{
+ "description": "No implementation may report the class \"answer\" for these.",
+ "version": 1,
+ "cases": [
+  {
+   "command": "grep x f",
+   "exits": [
+    2,
+    3,
+    126,
+    127,
+    128,
+    130,
+    137,
+    139,
+    141,
+    143
+   ]
+  },
+  {
+   "command": "rg x f",
+   "exits": [
+    2
+   ]
+  },
+  {
+   "command": "diff a b",
+   "exits": [
+    2
+   ]
+  },
+  {
+   "command": "cmp a b",
+   "exits": [
+    2
+   ]
+  },
+  {
+   "command": "test 1 -eq x",
+   "exits": [
+    2
+   ]
+  },
+  {
+   "command": "[ 1 = 2",
+   "exits": [
+    2
+   ]
+  },
+  {
+   "command": "jq -e .a f",
+   "exits": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "command": "curl -s u",
+   "exits": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    18,
+    22,
+    23,
+    28,
+    35,
+    47,
+    52,
+    55,
+    56,
+    60
+   ]
+  },
+  {
+   "command": "git diff --quiet",
+   "exits": [
+    126,
+    127,
+    128,
+    129,
+    137
+   ]
+  },
+  {
+   "command": "git push",
+   "exits": [
+    1,
+    128,
+    129
+   ]
+  },
+  {
+   "command": "git commit -m x",
+   "exits": [
+    1,
+    128
+   ]
+  },
+  {
+   "command": "git grep x",
+   "exits": [
+    128
+   ]
+  },
+  {
+   "command": "timeout 5 grep x f",
+   "exits": [
+    2,
+    124,
+    125,
+    126,
+    127,
+    137
+   ]
+  },
+  {
+   "command": "env grep x f",
+   "exits": [
+    125,
+    126,
+    127
+   ]
+  },
+  {
+   "command": "sudo grep x f",
+   "exits": [
+    1,
+    2,
+    126,
+    127
+   ]
+  },
+  {
+   "command": "xargs grep x",
+   "exits": [
+    1,
+    123,
+    124,
+    125,
+    126,
+    127
+   ]
+  },
+  {
+   "command": "find . -name x",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "make",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "npm test",
+   "exits": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "command": "pytest",
+   "exits": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "command": "eslint .",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "tsc",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "mypy .",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "ruff check .",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "black --check .",
+   "exits": [
+    1,
+    123
+   ]
+  },
+  {
+   "command": "prettier --check .",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "go test ./...",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "cargo test",
+   "exits": [
+    1,
+    101
+   ]
+  },
+  {
+   "command": "shellcheck a",
+   "exits": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "command": "terraform plan -detailed-exitcode",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "terraform apply",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "cd x && grep y f",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "grep y < f",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "grep y f | sh",
+   "exits": [
+    1,
+    2
+   ]
+  },
+  {
+   "command": "unknown-program",
+   "exits": [
+    1,
+    2,
+    126,
+    127,
+    137
+   ]
+  },
+  {
+   "command": "command -v x",
+   "exits": [
+    126,
+    127
+   ]
+  },
+  {
+   "command": "python3 -m grep",
+   "exits": [
+    1
+   ]
+  }
+ ]
+}

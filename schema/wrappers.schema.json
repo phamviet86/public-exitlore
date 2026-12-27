@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phamviet86/public-exitlore/main/schema/wrappers.schema.json",
+  "title": "Programs that run another program",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wrappers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "docs": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "value_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "assignments": {
+            "type": "boolean"
+          },
+          "lone_dash": {
+            "type": "boolean"
+          },
+          "numeric_flag": {
+            "type": "boolean"
+          },
+          "positional": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tool_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required_flag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "exit": {
+                  "$ref": "#/$defs/exits"
+                },
+                "class": {
+                  "const": "error"
+                },
+                "reserved": {
+                  "type": "boolean",
+                  "description": "true: the code comes from the wrapper. false: it may also come from the wrapped command."
+                },
+                "meaning": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "next": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "docs": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "evidence": {
+                  "$ref": "#/$defs/evidence"
+                }
+              },
+              "required": [
+                "id",
+                "exit",
+                "class",
+                "reserved",
+                "meaning",
+                "next",
+                "docs",
+                "evidence"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "commands",
+          "docs",
+          "flags",
+          "value_flags",
+          "rules"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "wrappers"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "description": "\"run\": the command was executed and gave this code. \"documentation\": only the linked page was read.",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "run"
+            },
+            "runs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "exit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 255
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "platform": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "command",
+                  "exit",
+                  "version",
+                  "platform"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "method",
+            "runs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "documentation"
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "exits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 255
+          },
+          {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 255
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 255
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  }
+}

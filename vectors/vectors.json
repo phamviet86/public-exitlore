@@ -1,0 +1,2258 @@
+{
+ "description": "Test cases for any implementation. See vectors/README.md.",
+ "version": 1,
+ "vectors": [
+  {
+   "command": "grep zz file",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "egrep -c 'a|b' file",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "egrep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "rg -n TODO src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "diff old new",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "diff",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "diff -ru a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "diff",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cmp a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "cmp",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "test -f missing",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "test",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ -d missing ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "which cargo",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "which",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pgrep -f server",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pgrep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -e .name package.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[[ -f missing ]]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[[ $n -eq 3 ]]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[[",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "(( n > 3 ))",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "((",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff --quiet",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff --exit-code -- src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git -C repo diff --cached --quiet",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git -c core.pager=cat diff --quiet",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git --no-pager grep needle",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git merge-base --is-ancestor a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git show-ref --verify --quiet refs/heads/x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git check-ignore dist",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git config --get user.email",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git ls-files --error-unmatch a.txt",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git rev-parse --verify --quiet v1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git rev-parse -q --verify v1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git symbolic-ref -q HEAD",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git ls-remote --exit-code origin main",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git show-ref --exists refs/heads/x",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git merge-tree --write-tree main x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff --check",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git push",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git commit -m x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git config --get nodot",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git config -f other.cfg --get a.b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git $cmd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git merge topic",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff --no-index a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git status",
+   "exit": 128,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git log --bad",
+   "exit": 129,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git push",
+   "exit": 137,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "command -v node",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "command",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "command -v node",
+   "exit": 127,
+   "options": {
+    "shell": "dash"
+   },
+   "expect": {
+    "program": "command",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "type node",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "type",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -e .a f.json",
+   "exit": 4,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -er .a f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq .a f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "jq -e 'halt_error(1)' f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "jq . f.json",
+   "exit": 5,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq --arg e x .a f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "find missing -name x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "find",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "find . -exec grep x {} +",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "find",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "xargs grep x < list",
+   "exit": 123,
+   "options": {},
+   "expect": {
+    "program": "xargs",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ls | xargs rm",
+   "exit": 124,
+   "options": {},
+   "expect": {
+    "program": "xargs",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ruff check .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "ruff",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ruff check .",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "ruff",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ruff format --check .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "ruff",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "eslint src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "eslint",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "eslint src",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "eslint",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "tsc --noEmit",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "tsc",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "tsc --noEmit",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "tsc",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "prettier --check .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "prettier",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "prettier -c .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "prettier",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "prettier --check .",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "prettier",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "black --check .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "black",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "black --check .",
+   "exit": 123,
+   "options": {},
+   "expect": {
+    "program": "black",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "mypy src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "mypy",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "mypy src",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "mypy",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pytest -q",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pytest",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pytest -q",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "pytest",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pytest -k nothing",
+   "exit": 5,
+   "options": {},
+   "expect": {
+    "program": "pytest",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "go test ./...",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "go",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "go vet ./...",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "go",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cargo test",
+   "exit": 101,
+   "options": {},
+   "expect": {
+    "program": "cargo",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cargo +nightly build",
+   "exit": 101,
+   "options": {},
+   "expect": {
+    "program": "cargo",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cargo fmt --check",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "cargo",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "terraform plan -detailed-exitcode",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "terraform",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "terraform plan -detailed-exitcode",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "terraform",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "terraform -chdir=infra fmt -check",
+   "exit": 3,
+   "options": {},
+   "expect": {
+    "program": "terraform",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "shellcheck a.sh",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "shellcheck",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "shellcheck a.sh",
+   "exit": 3,
+   "options": {},
+   "expect": {
+    "program": "shellcheck",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "make -q all",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "make",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "make -sq all",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "make",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "make",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "make",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "npm test",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "npm",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pkill server",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pkill",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "terraform plan",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "terraform",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "black .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "black",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "node_modules/.bin/eslint .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "eslint",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep x missing",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep x missing",
+   "exit": 3,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "rg x missing",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "diff a missing",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "diff",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cmp a missing",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "cmp",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "test 1 -eq x",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "test",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ 1 = 2",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl -s u",
+   "exit": 6,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl -s u",
+   "exit": 7,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl -f u",
+   "exit": 22,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl -m 5 u",
+   "exit": 28,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl u",
+   "exit": 35,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl u",
+   "exit": 60,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "curl u",
+   "exit": 56,
+   "options": {},
+   "expect": {
+    "program": "curl",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "./script.sh",
+   "exit": 126,
+   "options": {},
+   "expect": {
+    "program": "./script.sh",
+    "class": "error",
+    "reason": "shell-code"
+   }
+  },
+  {
+   "command": "grpe x f",
+   "exit": 127,
+   "options": {},
+   "expect": {
+    "program": "grpe",
+    "class": "error",
+    "reason": "shell-code"
+   }
+  },
+  {
+   "command": "grep x f",
+   "exit": 127,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "shell-code"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 130,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 134,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 137,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 139,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 141,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "grep -r x .",
+   "exit": 143,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "./server",
+   "exit": 137,
+   "options": {},
+   "expect": {
+    "program": "./server",
+    "class": "error",
+    "reason": "signal"
+   }
+  },
+  {
+   "command": "git fetch",
+   "exit": 128,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "pgrep",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "pgrep",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "timeout 5 make",
+   "exit": 124,
+   "options": {},
+   "expect": {
+    "program": "timeout",
+    "class": "error",
+    "reason": "wrapper"
+   }
+  },
+  {
+   "command": "timeout 5 make",
+   "exit": 125,
+   "options": {},
+   "expect": {
+    "program": "timeout",
+    "class": "error",
+    "reason": "wrapper"
+   }
+  },
+  {
+   "command": "xargs nocmd",
+   "exit": 127,
+   "options": {},
+   "expect": {
+    "program": "xargs",
+    "class": "error",
+    "reason": "shell-code"
+   }
+  },
+  {
+   "command": "/usr/bin/grep -c zz /etc/hosts",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "command grep -c zz /etc/hosts",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "( grep -c zz /etc/hosts )",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "for f in /etc/hosts /etc/shells; do grep -c zz \"$f\"; done",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "LC_ALL=C grep -c zz /etc/hosts",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "env -i LC_ALL=C grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "env -u A -- grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "nice -n 5 grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "nice -5 grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "timeout 5 grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "timeout -k 1 --signal=KILL 5s grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "time grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "time -p grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "/usr/bin/time -f %e grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "nohup grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "stdbuf -oL grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz f 2>/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz f > /dev/null 2>&1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz f &>/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz <<< \"$text\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz <<EOF\nabc\nEOF",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cat f | grep zz",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cat f | sort | grep zz | grep yy",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ls; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ls\ngrep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "ls & grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "{ ls; grep zz f; }",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "bash -c \"grep zz f\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "bash -lc 'cd x; grep zz f'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "sh -c 'grep zz f'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "true && grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "echo start && grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "if true; then grep zz f; fi",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "while read -r l; do grep zz \"$l\"; done",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "case $x in a) grep zz f;; esac",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "\\grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "'grep' zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "exec grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "busybox grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz f # comment",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "x=$(grep zz f)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "false || grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "cd x || exit 3; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "make || true; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz \"$file\" $opts",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep 'a;b && c' f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "gr\\\nep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "(cd x; grep zz f)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz <(ls)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep a f && grep b f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "test -f a && grep b a",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "answer",
+    "reason": "agreement"
+   }
+  },
+  {
+   "command": "! grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "negated"
+   }
+  },
+  {
+   "command": "! make",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "make",
+    "class": "unknown",
+    "reason": "negated"
+   }
+  },
+  {
+   "command": "! ruff check .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "ruff",
+    "class": "unknown",
+    "reason": "negated"
+   }
+  },
+  {
+   "command": "! foo",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "foo",
+    "class": "unknown",
+    "reason": "negated"
+   }
+  },
+  {
+   "command": "! grep zz f",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "no-candidate"
+   }
+  },
+  {
+   "command": "cd x && grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "cd x && grep zz f",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "error",
+    "reason": "agreement"
+   }
+  },
+  {
+   "command": "make && pytest",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "error",
+    "reason": "agreement"
+   }
+  },
+  {
+   "command": "make && pytest",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "sudo grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "sudo grep zz f",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "sudo -i grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "sudo",
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "python3 -m pytest",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "python3 -m pytest",
+   "exit": 5,
+   "options": {},
+   "expect": {
+    "program": "pytest",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "python3 a.py",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "python3",
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz < input",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz f > out",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "for f in a; do grep zz $f; done > out",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep $((n/m)) f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep \"${p?}\" f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz *.md",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz *.md",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ $a == b ]",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "cat f | grep zz",
+   "exit": 1,
+   "options": {
+    "pipefail": true
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "set -o pipefail; cat f | grep zz",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "set -e; make; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "ls; grep zz f",
+   "exit": 1,
+   "options": {
+    "errexit": true
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep \"$p\" f",
+   "exit": 1,
+   "options": {
+    "nounset": true
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "bash -euo pipefail -c \"ls | grep x\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz f | head",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "head",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "grep zz f; exit 1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "exit",
+    "class": "unknown",
+    "reason": "explicit-exit"
+   }
+  },
+  {
+   "command": "grep zz f || exit 1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "exit",
+    "class": "unknown",
+    "reason": "explicit-exit"
+   }
+  },
+  {
+   "command": "cd x || exit 1; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "source env.sh; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "trap \"exit 1\" EXIT; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz f &",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "background"
+   }
+  },
+  {
+   "command": "grep() { rm x; }; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "unknown",
+    "reason": "function"
+   }
+  },
+  {
+   "command": "alias grep=rm; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "unknown",
+    "reason": "function"
+   }
+  },
+  {
+   "command": "$tool zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "dynamic-command"
+   }
+  },
+  {
+   "command": "bash run.sh",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bash",
+    "class": "unknown",
+    "reason": "script"
+   }
+  },
+  {
+   "command": "bash -c \"$cmd\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bash",
+    "class": "unknown",
+    "reason": "dynamic-command"
+   }
+  },
+  {
+   "command": "eval \"grep zz f\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "eval",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "/home/me/grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "/home/me/grep",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "./build.sh",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "./build.sh",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "if grep zz f; then ls; fi",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "ls",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "grep zz f || true",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "no-candidate"
+   }
+  },
+  {
+   "command": "grep \"zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "parse-error"
+   }
+  },
+  {
+   "command": "grep zz f &&",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "parse-error"
+   }
+  },
+  {
+   "command": "grep zz f )",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "parse-error"
+   }
+  },
+  {
+   "command": "",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "no-candidate"
+   }
+  },
+  {
+   "command": "A=1",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "no-command"
+   }
+  },
+  {
+   "command": "grep zz f",
+   "exit": 0,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "success",
+    "reason": "success"
+   }
+  },
+  {
+   "command": "grep zz f",
+   "exit": 256,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "invalid-input"
+   }
+  },
+  {
+   "command": "grep zz f",
+   "exit": -9,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "invalid-input"
+   }
+  }
+ ]
+}

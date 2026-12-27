@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phamviet86/public-exitlore/main/schema/tool.schema.json",
+  "title": "One command-line tool and its exit codes",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subcommands": {
+      "type": "boolean"
+    },
+    "single_dash_long": {
+      "type": "boolean",
+      "description": "Long flags start with one dash, as in \"-detailed-exitcode\"."
+    },
+    "toolchain_prefix": {
+      "type": "string",
+      "minLength": 1
+    },
+    "global_value_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Flags before the subcommand that take a value."
+    },
+    "value_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Flags that take a value, so that the value is not read as a flag."
+    },
+    "subcommand_value_flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "exit": {
+            "$ref": "#/$defs/exits"
+          },
+          "when": {
+            "type": "object",
+            "properties": {
+              "subcommand": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "The subcommand is one of these."
+              },
+              "shell": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "The shell that ran the command is one of these."
+              },
+              "any_flag": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "At least one of these flags is present."
+              },
+              "no_flag": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "None of these flags is present, and no unquoted expansion could add one."
+              },
+              "no_text": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Every argument is literal and contains none of these texts."
+              },
+              "operand_pattern": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The first operand is literal and matches this regular expression."
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "description": "All listed conditions must hold."
+          },
+          "class": {
+            "enum": [
+              "answer",
+              "finding",
+              "error",
+              "unknown"
+            ]
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1
+          },
+          "docs": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "evidence": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "required": [
+          "id",
+          "exit",
+          "class",
+          "meaning",
+          "next",
+          "docs",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The first rule whose conditions and code match is used."
+    },
+    "platform_notes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "tool",
+    "commands",
+    "summary",
+    "rules",
+    "platform_notes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "description": "\"run\": the command was executed and gave this code. \"documentation\": only the linked page was read.",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "run"
+            },
+            "runs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "exit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 255
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "platform": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "command",
+                  "exit",
+                  "version",
+                  "platform"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "method",
+            "runs"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "documentation"
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "exits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 255
+          },
+          {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 255
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 255
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  }
+}

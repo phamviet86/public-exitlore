@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phamviet86/public-exitlore/main/schema/vectors.schema.json",
+  "title": "Test vectors",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer"
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "exit": {
+            "type": "integer"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "shell": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pipefail": {
+                "type": "boolean"
+              },
+              "errexit": {
+                "type": "boolean"
+              },
+              "nounset": {
+                "type": "boolean"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "expect": {
+            "type": "object",
+            "properties": {
+              "program": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "class": {
+                "enum": [
+                  "answer",
+                  "finding",
+                  "error",
+                  "unknown",
+                  "success"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "program",
+              "class",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "command",
+          "exit",
+          "options",
+          "expect"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "description",
+    "version",
+    "vectors"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "pkill",
+  "commands": [
+    "pkill"
+  ],
+  "summary": "Signal processes by name.",
+  "rules": [
+    {
+      "id": "pkill-none",
+      "exit": [
+        1
+      ],
+      "class": "unknown",
+      "meaning": "No process matched, or none of them could be signalled.",
+      "next": "Use pgrep to see whether the process exists.",
+      "docs": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pkill no-such-proc",
+            "exit": 1,
+            "version": "pkill: pkill from procps-ng 4.0.4",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pkill-usage",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Syntax error on the command line.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pkill",
+            "exit": 2,
+            "version": "pkill: pkill from procps-ng 4.0.4",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

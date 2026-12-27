@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "find",
+  "commands": [
+    "find"
+  ],
+  "summary": "Search a directory tree.",
+  "single_dash_long": true,
+  "rules": [
+    {
+      "id": "find-exec-plus",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "-exec",
+          "-execdir"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "An error occurred, or a command started with -exec ... + returned a non-zero code.",
+      "next": "Read the messages. With grep as the command it may only mean no match.",
+      "docs": "https://man7.org/linux/man-pages/man1/find.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "find . -exec false {} +",
+            "exit": 1,
+            "version": "find: find (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-error",
+      "exit": [
+        1
+      ],
+      "class": "error",
+      "meaning": "An error occurred, so the list of files may be incomplete. Finding nothing gives 0, not 1.",
+      "next": "Read the messages: a start path may be missing or a directory unreadable. Use the printed results with care.",
+      "docs": "https://man7.org/linux/man-pages/man1/find.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "find missing",
+            "exit": 1,
+            "version": "find: find (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "find . -badpred",
+            "exit": 1,
+            "version": "find: find (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "gnu": "The manual says not to rely on the results when the code is not 0.",
+    "busybox": "Checked on 1.36.1: 1 for a missing start path."
+  }
+}

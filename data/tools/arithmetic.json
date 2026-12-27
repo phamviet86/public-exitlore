@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "arithmetic",
+  "commands": [
+    "(("
+  ],
+  "summary": "Arithmetic command of bash, zsh and ksh.",
+  "rules": [
+    {
+      "id": "arithmetic-zero",
+      "exit": [
+        1
+      ],
+      "class": "unknown",
+      "meaning": "The expression is zero, or it could not be evaluated: bash uses 1 for both.",
+      "next": "Look for an arithmetic error in the output.",
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "((0))",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "((1/0))",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

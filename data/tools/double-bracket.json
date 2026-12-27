@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "double-bracket",
+  "commands": [
+    "[["
+  ],
+  "summary": "Conditional command of bash, zsh and ksh.",
+  "single_dash_long": true,
+  "rules": [
+    {
+      "id": "double-bracket-arithmetic",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "-eq",
+          "-ne",
+          "-lt",
+          "-le",
+          "-gt",
+          "-ge",
+          "-v"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "The condition is false, or its arithmetic failed: bash uses 1 for both.",
+      "next": "Look for an arithmetic error in the output.",
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "[[ 1 -eq 1/0 ]]",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "[[ 1 -eq 2 ]]",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-bracket-false",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "The condition is false.",
+      "next": "Use \"false\" as the answer.",
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "[[ 1 = 2 ]]",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-bracket-error",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "The expression is invalid.",
+      "next": "Fix the expression.",
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "evidence": {
+        "method": "documentation"
+      }
+    }
+  ],
+  "platform_notes": {}
+}

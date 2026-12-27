@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "cargo",
+  "commands": [
+    "cargo"
+  ],
+  "summary": "Rust package manager and build tool.",
+  "subcommands": true,
+  "toolchain_prefix": "+",
+  "global_value_flags": [
+    "--color",
+    "--config",
+    "-C",
+    "-Z"
+  ],
+  "rules": [
+    {
+      "id": "cargo-test-failed",
+      "exit": [
+        101
+      ],
+      "when": {
+        "subcommand": [
+          "test",
+          "t",
+          "run",
+          "r",
+          "bench",
+          "clippy"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "Tests failed, the code did not compile, or cargo could not run: all give 101.",
+      "next": "Read the output to see which it was.",
+      "docs": "https://doc.rust-lang.org/cargo/commands/cargo-test.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cargo test --offline -q",
+            "exit": 101,
+            "version": "cargo: cargo 1.97.0 (c980f4866 2026-06-30)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "cargo test --offline -q",
+            "exit": 101,
+            "version": "cargo: cargo 1.97.0 (c980f4866 2026-06-30)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cargo-failed",
+      "exit": [
+        101
+      ],
+      "class": "error",
+      "meaning": "Cargo failed to complete, for example because the code did not compile.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://doc.rust-lang.org/cargo/commands/cargo-test.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cargo build --offline -q",
+            "exit": 101,
+            "version": "cargo: cargo 1.97.0 (c980f4866 2026-06-30)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cargo-fmt-check",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "fmt"
+        ],
+        "any_flag": [
+          "--check"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With --check: some files are not formatted.",
+      "next": "Run \"cargo fmt\".",
+      "docs": "https://raw.githubusercontent.com/rust-lang/rustfmt/main/README.md",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cargo fmt --check",
+            "exit": 1,
+            "version": "cargo: cargo 1.97.0 (c980f4866 2026-06-30)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

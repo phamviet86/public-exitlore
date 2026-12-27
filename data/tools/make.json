@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "make",
+  "commands": [
+    "make",
+    "gmake"
+  ],
+  "summary": "Build tool.",
+  "value_flags": [
+    "-C",
+    "-f",
+    "-I",
+    "-o",
+    "-W",
+    "--directory",
+    "--file",
+    "--makefile"
+  ],
+  "rules": [
+    {
+      "id": "make-question",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "-q",
+          "--question"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With -q: a target is not up to date.",
+      "next": "Run make without -q to build it.",
+      "docs": "https://man7.org/linux/man-pages/man1/make.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "make -q a",
+            "exit": 1,
+            "version": "make: GNU Make 4.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "make-error",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "An error occurred. The code of the failed recipe is in the message, not in the exit code.",
+      "next": "Read the first error above the \"***\" line.",
+      "docs": "https://man7.org/linux/man-pages/man1/make.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "make f",
+            "exit": 2,
+            "version": "make: GNU Make 4.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "make missing",
+            "exit": 2,
+            "version": "make: GNU Make 4.3",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "gnu": "Checked on 4.3. Other make programs differ."
+  }
+}

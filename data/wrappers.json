@@ -1,0 +1,396 @@
+{
+  "$schema": "../schema/wrappers.schema.json",
+  "wrappers": [
+    {
+      "commands": [
+        "env"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/env.1.html",
+      "flags": [
+        "-i",
+        "--ignore-environment",
+        "-v",
+        "--debug"
+      ],
+      "value_flags": [
+        "-u",
+        "--unset",
+        "-C",
+        "--chdir"
+      ],
+      "assignments": true,
+      "lone_dash": true,
+      "rules": [
+        {
+          "id": "env-failed",
+          "exit": [
+            125
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "env itself failed, so the command did not run.",
+          "next": "Read the error message and correct the arguments or files.",
+          "docs": "https://man7.org/linux/man-pages/man1/env.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "env --bad",
+                "exit": 125,
+                "version": "env: env (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "sudo"
+      ],
+      "docs": "https://www.sudo.ws/docs/man/sudo.man/",
+      "flags": [
+        "-n",
+        "-E",
+        "-H",
+        "-k",
+        "-S",
+        "-P",
+        "-A",
+        "-B",
+        "--non-interactive",
+        "--preserve-env",
+        "--set-home",
+        "--stdin"
+      ],
+      "value_flags": [
+        "-u",
+        "-g",
+        "-h",
+        "-p",
+        "-C",
+        "-T",
+        "-R",
+        "-D",
+        "-r",
+        "-t",
+        "--user",
+        "--group"
+      ],
+      "assignments": true,
+      "rules": [
+        {
+          "id": "sudo-failed",
+          "exit": [
+            1
+          ],
+          "class": "error",
+          "reserved": false,
+          "meaning": "sudo itself may have refused or failed to run the command.",
+          "next": "Look for a message that starts with \"sudo:\".",
+          "docs": "https://www.sudo.ws/docs/man/sudo.man/",
+          "evidence": {
+            "method": "documentation"
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "timeout"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/timeout.1.html",
+      "flags": [
+        "--preserve-status",
+        "--foreground",
+        "-v",
+        "--verbose",
+        "-p",
+        "-f"
+      ],
+      "value_flags": [
+        "-k",
+        "--kill-after",
+        "-s",
+        "--signal"
+      ],
+      "positional": 1,
+      "rules": [
+        {
+          "id": "timeout-expired",
+          "exit": [
+            124
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "The time limit was reached and the command was stopped.",
+          "next": "Raise the limit or make the command faster. The work may be half done.",
+          "docs": "https://man7.org/linux/man-pages/man1/timeout.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "timeout 0.2 sleep 20",
+                "exit": 124,
+                "version": "timeout: timeout (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        },
+        {
+          "id": "timeout-failed",
+          "exit": [
+            125
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "timeout itself failed, so the command did not run.",
+          "next": "Read the error message and correct the arguments or files.",
+          "docs": "https://man7.org/linux/man-pages/man1/timeout.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "timeout zz ls",
+                "exit": 125,
+                "version": "timeout: timeout (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "nice"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/nice.1.html",
+      "flags": [],
+      "value_flags": [
+        "-n",
+        "--adjustment"
+      ],
+      "numeric_flag": true,
+      "rules": [
+        {
+          "id": "nice-failed",
+          "exit": [
+            125
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "nice itself failed, so the command did not run.",
+          "next": "Read the error message and correct the arguments or files.",
+          "docs": "https://man7.org/linux/man-pages/man1/nice.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "nice --bad",
+                "exit": 125,
+                "version": "nice: nice (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "nohup"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/nohup.1.html",
+      "flags": [],
+      "value_flags": [],
+      "rules": [
+        {
+          "id": "nohup-failed",
+          "exit": [
+            125
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "nohup itself failed, so the command did not run.",
+          "next": "Read the error message and correct the arguments or files.",
+          "docs": "https://man7.org/linux/man-pages/man1/nohup.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "nohup --bad",
+                "exit": 125,
+                "version": "nohup: nohup (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "stdbuf"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/stdbuf.1.html",
+      "flags": [],
+      "value_flags": [
+        "-i",
+        "-o",
+        "-e",
+        "--input",
+        "--output",
+        "--error"
+      ],
+      "rules": [
+        {
+          "id": "stdbuf-failed",
+          "exit": [
+            125
+          ],
+          "class": "error",
+          "reserved": true,
+          "meaning": "stdbuf itself failed, so the command did not run.",
+          "next": "Read the error message and correct the arguments or files.",
+          "docs": "https://man7.org/linux/man-pages/man1/stdbuf.1.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "stdbuf --bad",
+                "exit": 125,
+                "version": "stdbuf: stdbuf (GNU coreutils) 9.4",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "commands": [
+        "time"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/time.1.html",
+      "flags": [
+        "-p",
+        "-v",
+        "-a",
+        "--portability",
+        "--verbose"
+      ],
+      "value_flags": [
+        "-f",
+        "-o",
+        "--format",
+        "--output"
+      ],
+      "rules": []
+    },
+    {
+      "commands": [
+        "command"
+      ],
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html",
+      "flags": [
+        "-p"
+      ],
+      "value_flags": [],
+      "tool_flags": [
+        "-v",
+        "-V"
+      ],
+      "rules": []
+    },
+    {
+      "commands": [
+        "builtin",
+        "noglob",
+        "nocorrect"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "flags": [],
+      "value_flags": [],
+      "rules": []
+    },
+    {
+      "commands": [
+        "exec"
+      ],
+      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "flags": [
+        "-c",
+        "-l"
+      ],
+      "value_flags": [
+        "-a"
+      ],
+      "rules": []
+    },
+    {
+      "commands": [
+        "busybox"
+      ],
+      "docs": "https://busybox.net/downloads/BusyBox.html",
+      "flags": [],
+      "value_flags": [],
+      "rules": []
+    },
+    {
+      "commands": [
+        "python",
+        "python3",
+        "python3.10",
+        "python3.11",
+        "python3.12",
+        "python3.13",
+        "python3.14",
+        "python3.15"
+      ],
+      "docs": "https://docs.python.org/3/using/cmdline.html",
+      "flags": [
+        "-u",
+        "-B",
+        "-O",
+        "-I",
+        "-s",
+        "-E",
+        "-q",
+        "-b",
+        "-S"
+      ],
+      "value_flags": [
+        "-X",
+        "-W"
+      ],
+      "required_flag": "-m",
+      "rules": [
+        {
+          "id": "python-module",
+          "exit": [
+            1
+          ],
+          "class": "error",
+          "reserved": false,
+          "meaning": "Python may have failed to find or start the module.",
+          "next": "Look for \"No module named\".",
+          "docs": "https://docs.python.org/3/using/cmdline.html",
+          "evidence": {
+            "method": "run",
+            "runs": [
+              {
+                "command": "python3 -m no_such_module",
+                "exit": 1,
+                "version": "python3: Python 3.13.18",
+                "platform": "Ubuntu 24.04.5 LTS x64"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

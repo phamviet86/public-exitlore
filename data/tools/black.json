@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "black",
+  "commands": [
+    "black"
+  ],
+  "summary": "Python formatter.",
+  "value_flags": [
+    "-l",
+    "-t",
+    "-c",
+    "-W"
+  ],
+  "rules": [
+    {
+      "id": "black-unformatted",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "--check"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With --check: some files would be reformatted.",
+      "next": "Run black without --check.",
+      "docs": "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "black --check -q a.py",
+            "exit": 1,
+            "version": "black: black, 26.5.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-usage",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Invalid option or path.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "black missing.py",
+            "exit": 2,
+            "version": "black: black, 26.5.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "black-internal",
+      "exit": [
+        123
+      ],
+      "class": "error",
+      "meaning": "There was an internal error, for example a file that does not parse.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "black --check a.py",
+            "exit": 123,
+            "version": "black: black, 26.5.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

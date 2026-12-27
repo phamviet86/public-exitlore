@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "jq",
+  "commands": [
+    "jq"
+  ],
+  "summary": "Query and change JSON.",
+  "value_flags": [
+    "--arg",
+    "--argjson",
+    "--slurpfile",
+    "--rawfile",
+    "--indent",
+    "-f",
+    "--from-file",
+    "-L"
+  ],
+  "rules": [
+    {
+      "id": "jq-exit-status-false",
+      "exit": [
+        1
+      ],
+      "when": {
+        "no_text": [
+          "halt",
+          "error"
+        ],
+        "any_flag": [
+          "-e",
+          "--exit-status"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With -e: the last output was false or null.",
+      "next": "Use \"false or null\" as the answer. The key may be missing.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "jq -e .a j",
+            "exit": 1,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jq-exit-status-empty",
+      "exit": [
+        4
+      ],
+      "when": {
+        "no_text": [
+          "halt",
+          "error"
+        ],
+        "any_flag": [
+          "-e",
+          "--exit-status"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With -e: the filter produced no output at all.",
+      "next": "Check whether the input or the selection was empty.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "jq -e .a /dev/null",
+            "exit": 4,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jq-usage",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Usage problem or system error, for example a missing file.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "jq . missing",
+            "exit": 2,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jq-compile",
+      "exit": [
+        3
+      ],
+      "class": "error",
+      "meaning": "The jq program did not compile.",
+      "next": "Fix the filter and its shell quoting.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "jq '.a |' j",
+            "exit": 3,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jq-runtime",
+      "exit": [
+        5
+      ],
+      "when": {
+        "no_text": [
+          "halt"
+        ]
+      },
+      "class": "error",
+      "meaning": "The filter failed at run time or the input is not valid JSON.",
+      "next": "Read the message, then check the input and the types the filter expects.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "jq .a.b j",
+            "exit": 5,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "jq . j",
+            "exit": 5,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "versions": "Checked on 1.7. A filter can choose any code with halt_error, so filters that contain \"halt\" or \"error\", or that are built at run time, get no answer."
+  }
+}

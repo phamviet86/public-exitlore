@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "npm",
+  "commands": [
+    "npm"
+  ],
+  "summary": "Node package manager.",
+  "rules": [
+    {
+      "id": "npm-script",
+      "exit": [
+        1
+      ],
+      "class": "unknown",
+      "meaning": "npm failed, or the script it ran returned 1. npm passes on the code of the script.",
+      "next": "Read the output of the script to see which it was.",
+      "docs": "https://docs.npmjs.com/cli/v10/commands/npm-test",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "npm test",
+            "exit": 1,
+            "version": "npm: 10.9.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "npm run missing",
+            "exit": 1,
+            "version": "npm: 10.9.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "Checked on 10.9.9: a test script that ends with 3 makes \"npm test\" end with 3."
+  }
+}

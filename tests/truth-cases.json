@@ -1,0 +1,1274 @@
+{
+ "description": "Each case runs in an empty temporary folder. \"needs\" lists programs that must be installed. \"rule\" is the data rule that the case proves.",
+ "cases": [
+  {
+   "rule": "grep-no-match",
+   "needs": [
+    "grep"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "grep zz a",
+   "exit": 1
+  },
+  {
+   "rule": "grep-no-match",
+   "needs": [
+    "grep"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "grep -c zz a",
+   "exit": 1
+  },
+  {
+   "rule": "grep-error",
+   "needs": [
+    "grep"
+   ],
+   "setup": "",
+   "command": "grep zz missing",
+   "exit": 2
+  },
+  {
+   "rule": "grep-error",
+   "needs": [
+    "grep"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "grep '\\(' a",
+   "exit": 2
+  },
+  {
+   "rule": "grep-error",
+   "needs": [
+    "grep"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "grep hi a missing",
+   "exit": 2
+  },
+  {
+   "rule": "rg-no-match",
+   "needs": [
+    "rg"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "rg zz a",
+   "exit": 1
+  },
+  {
+   "rule": "rg-no-match",
+   "needs": [
+    "rg"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "rg --files -g '*.zz' .",
+   "exit": 1
+  },
+  {
+   "rule": "rg-error",
+   "needs": [
+    "rg"
+   ],
+   "setup": "",
+   "command": "rg zz missing",
+   "exit": 2
+  },
+  {
+   "rule": "rg-error",
+   "needs": [
+    "rg"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "rg '(' a",
+   "exit": 2
+  },
+  {
+   "rule": "diff-differ",
+   "needs": [
+    "diff"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "diff a b",
+   "exit": 1
+  },
+  {
+   "rule": "diff-error",
+   "needs": [
+    "diff"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "diff a missing",
+   "exit": 2
+  },
+  {
+   "rule": "cmp-differ",
+   "needs": [
+    "cmp"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "cmp a b",
+   "exit": 1
+  },
+  {
+   "rule": "cmp-error",
+   "needs": [
+    "cmp"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "cmp a missing",
+   "exit": 2
+  },
+  {
+   "rule": "test-false",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "test -f missing",
+   "exit": 1
+  },
+  {
+   "rule": "test-false",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "[ 1 = 2 ]",
+   "exit": 1
+  },
+  {
+   "rule": "test-false",
+   "needs": [
+    "/usr/bin/test"
+   ],
+   "setup": "",
+   "command": "/usr/bin/test -f missing",
+   "exit": 1
+  },
+  {
+   "rule": "test-error",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "test 1 -eq x",
+   "exit": 2
+  },
+  {
+   "rule": "test-error",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "[ 1 = 2",
+   "exit": 2
+  },
+  {
+   "rule": "double-bracket-false",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "[[ 1 = 2 ]]",
+   "exit": 1
+  },
+  {
+   "rule": "double-bracket-arithmetic",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "[[ 1 -eq 1/0 ]]",
+   "exit": 1
+  },
+  {
+   "rule": "double-bracket-arithmetic",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "[[ 1 -eq 2 ]]",
+   "exit": 1
+  },
+  {
+   "rule": "arithmetic-zero",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "((0))",
+   "exit": 1
+  },
+  {
+   "rule": "arithmetic-zero",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "((1/0))",
+   "exit": 1
+  },
+  {
+   "rule": "jq-exit-status-false",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo {} > j",
+   "command": "jq -e .a j",
+   "exit": 1
+  },
+  {
+   "rule": "jq-exit-status-empty",
+   "needs": [
+    "jq"
+   ],
+   "setup": "",
+   "command": "jq -e .a /dev/null",
+   "exit": 4
+  },
+  {
+   "rule": "jq-usage",
+   "needs": [
+    "jq"
+   ],
+   "setup": "",
+   "command": "jq . missing",
+   "exit": 2
+  },
+  {
+   "rule": "jq-compile",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo {} > j",
+   "command": "jq '.a |' j",
+   "exit": 3
+  },
+  {
+   "rule": "jq-runtime",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo '{\"a\":1}' > j",
+   "command": "jq .a.b j",
+   "exit": 5
+  },
+  {
+   "rule": "jq-runtime",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo '{' > j",
+   "command": "jq . j",
+   "exit": 5
+  },
+  {
+   "rule": "find-error",
+   "needs": [
+    "find"
+   ],
+   "setup": "",
+   "command": "find missing",
+   "exit": 1
+  },
+  {
+   "rule": "find-error",
+   "needs": [
+    "find"
+   ],
+   "setup": "",
+   "command": "find . -badpred",
+   "exit": 1
+  },
+  {
+   "rule": "find-exec-plus",
+   "needs": [
+    "find"
+   ],
+   "setup": "",
+   "command": "find . -exec false {} +",
+   "exit": 1
+  },
+  {
+   "rule": "xargs-child-status",
+   "needs": [
+    "xargs"
+   ],
+   "setup": "echo hi > a; echo ho > b; echo a > list",
+   "command": "xargs grep zz < list",
+   "exit": 123
+  },
+  {
+   "rule": "xargs-child-255",
+   "needs": [
+    "xargs"
+   ],
+   "setup": "echo a > list",
+   "command": "xargs sh -c 'exit 255' < list",
+   "exit": 124
+  },
+  {
+   "rule": "xargs-child-signal",
+   "needs": [
+    "xargs"
+   ],
+   "setup": "echo a > list",
+   "command": "xargs sh -c 'kill -9 $$' < list",
+   "exit": 125
+  },
+  {
+   "rule": "xargs-other",
+   "needs": [
+    "xargs"
+   ],
+   "setup": "",
+   "command": "xargs --bad",
+   "exit": 1
+  },
+  {
+   "rule": "which-missing",
+   "needs": [
+    "which"
+   ],
+   "setup": "",
+   "command": "which no-such-program",
+   "exit": 1
+  },
+  {
+   "rule": "command-lookup-missing",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "command -v no-such-program",
+   "exit": 1
+  },
+  {
+   "rule": "command-lookup-missing",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "type no-such-program",
+   "exit": 1
+  },
+  {
+   "rule": "command-lookup-127",
+   "needs": [
+    "dash"
+   ],
+   "setup": "",
+   "command": "dash -c 'command -v no-such-program'",
+   "exit": 127
+  },
+  {
+   "rule": "pgrep-none",
+   "needs": [
+    "pgrep"
+   ],
+   "setup": "",
+   "command": "pgrep no-such-proc",
+   "exit": 1
+  },
+  {
+   "rule": "pgrep-usage",
+   "needs": [
+    "pgrep"
+   ],
+   "setup": "",
+   "command": "pgrep",
+   "exit": 2
+  },
+  {
+   "rule": "pkill-none",
+   "needs": [
+    "pkill"
+   ],
+   "setup": "",
+   "command": "pkill no-such-proc",
+   "exit": 1
+  },
+  {
+   "rule": "pkill-usage",
+   "needs": [
+    "pkill"
+   ],
+   "setup": "",
+   "command": "pkill",
+   "exit": 2
+  },
+  {
+   "rule": "curl-1",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s bad://x",
+   "exit": 1
+  },
+  {
+   "rule": "curl-2",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl --no-such-option",
+   "exit": 2
+  },
+  {
+   "rule": "curl-3",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s 'http://['",
+   "exit": 3
+  },
+  {
+   "rule": "curl-7",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s http://127.0.0.1:1",
+   "exit": 7
+  },
+  {
+   "rule": "curl-37",
+   "needs": [
+    "curl"
+   ],
+   "setup": "",
+   "command": "curl -s file:///no/such/file",
+   "exit": 37
+  },
+  {
+   "rule": "ruff-violations",
+   "needs": [
+    "ruff"
+   ],
+   "setup": "echo \"import os\" > a.py",
+   "command": "ruff check --no-cache a.py",
+   "exit": 1
+  },
+  {
+   "rule": "ruff-violations",
+   "needs": [
+    "ruff"
+   ],
+   "setup": "",
+   "command": "ruff check --no-cache missing.py",
+   "exit": 1
+  },
+  {
+   "rule": "ruff-check-error",
+   "needs": [
+    "ruff"
+   ],
+   "setup": "",
+   "command": "ruff check --bad",
+   "exit": 2
+  },
+  {
+   "rule": "ruff-format-check",
+   "needs": [
+    "ruff"
+   ],
+   "setup": "echo \"x=1\" > a.py",
+   "command": "ruff format --no-cache --check a.py",
+   "exit": 1
+  },
+  {
+   "rule": "ruff-format-error",
+   "needs": [
+    "ruff"
+   ],
+   "setup": "echo \"x = (\" > a.py",
+   "command": "ruff format --no-cache a.py",
+   "exit": 2
+  },
+  {
+   "rule": "eslint-problems",
+   "needs": [
+    "eslint"
+   ],
+   "setup": "echo '{\"type\":\"module\"}' > package.json; echo 'export default [{rules:{\"no-undef\":\"error\"}}];' > eslint.config.js; echo 'foo()' > u.js",
+   "command": "eslint u.js",
+   "exit": 1
+  },
+  {
+   "rule": "eslint-crash",
+   "needs": [
+    "eslint"
+   ],
+   "setup": "echo '{\"type\":\"module\"}' > package.json; echo 'export default [{rules:{\"no-undef\":\"error\"}}];' > eslint.config.js; ",
+   "command": "eslint missing.js",
+   "exit": 2
+  },
+  {
+   "rule": "eslint-crash",
+   "needs": [
+    "eslint"
+   ],
+   "setup": "",
+   "command": "eslint --bad",
+   "exit": 2
+  },
+  {
+   "rule": "tsc-skipped",
+   "needs": [
+    "tsc"
+   ],
+   "setup": "",
+   "command": "tsc --bad",
+   "exit": 1
+  },
+  {
+   "rule": "tsc-skipped",
+   "needs": [
+    "tsc"
+   ],
+   "setup": "",
+   "command": "tsc -p missing",
+   "exit": 1
+  },
+  {
+   "rule": "tsc-diagnostics",
+   "needs": [
+    "tsc"
+   ],
+   "setup": "echo 'let x: number = \"a\"' > a.ts",
+   "command": "tsc --noEmit a.ts",
+   "exit": 2
+  },
+  {
+   "rule": "prettier-unformatted",
+   "needs": [
+    "prettier"
+   ],
+   "setup": "echo 'const  a=1' > a.js",
+   "command": "prettier --check a.js",
+   "exit": 1
+  },
+  {
+   "rule": "prettier-unformatted",
+   "needs": [
+    "prettier"
+   ],
+   "setup": "echo 'const  a=1' > a.js",
+   "command": "prettier -l a.js",
+   "exit": 1
+  },
+  {
+   "rule": "prettier-error",
+   "needs": [
+    "prettier"
+   ],
+   "setup": "echo 'const a = (' > a.js",
+   "command": "prettier --check a.js",
+   "exit": 2
+  },
+  {
+   "rule": "prettier-error",
+   "needs": [
+    "prettier"
+   ],
+   "setup": "",
+   "command": "prettier missing.js",
+   "exit": 2
+  },
+  {
+   "rule": "black-unformatted",
+   "needs": [
+    "black"
+   ],
+   "setup": "echo \"x=1\" > a.py",
+   "command": "black --check -q a.py",
+   "exit": 1
+  },
+  {
+   "rule": "black-usage",
+   "needs": [
+    "black"
+   ],
+   "setup": "",
+   "command": "black missing.py",
+   "exit": 2
+  },
+  {
+   "rule": "black-internal",
+   "needs": [
+    "black"
+   ],
+   "setup": "echo \"x = (\" > a.py",
+   "command": "black --check a.py",
+   "exit": 123
+  },
+  {
+   "rule": "mypy-errors",
+   "needs": [
+    "mypy"
+   ],
+   "setup": "echo 'x: int = \"a\"' > a.py",
+   "command": "mypy a.py",
+   "exit": 1
+  },
+  {
+   "rule": "mypy-blocked",
+   "needs": [
+    "mypy"
+   ],
+   "setup": "echo \"x = (\" > a.py",
+   "command": "mypy a.py",
+   "exit": 2
+  },
+  {
+   "rule": "mypy-blocked",
+   "needs": [
+    "mypy"
+   ],
+   "setup": "",
+   "command": "mypy --bad",
+   "exit": 2
+  },
+  {
+   "rule": "pytest-failed",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "echo 'def test_a(): assert 0' > test_a.py",
+   "command": "pytest -q test_a.py",
+   "exit": 1
+  },
+  {
+   "rule": "pytest-interrupted",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "echo 'x = (' > test_a.py",
+   "command": "pytest -q test_a.py",
+   "exit": 2
+  },
+  {
+   "rule": "pytest-usage",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "",
+   "command": "pytest -q missing.py",
+   "exit": 4
+  },
+  {
+   "rule": "pytest-none",
+   "needs": [
+    "pytest"
+   ],
+   "setup": "echo \"x = 1\" > test_a.py",
+   "command": "pytest -q test_a.py",
+   "exit": 5
+  },
+  {
+   "rule": "go-test-failed",
+   "needs": [
+    "go"
+   ],
+   "setup": "printf 'module x\\ngo 1.21\\n' > go.mod; printf 'package x\\nimport \"testing\"\\nfunc TestA(t *testing.T) { t.Fatal(1) }\\n' > x_test.go",
+   "command": "go test .",
+   "exit": 1
+  },
+  {
+   "rule": "go-test-failed",
+   "needs": [
+    "go"
+   ],
+   "setup": "printf 'module x\\ngo 1.21\\n' > go.mod; ",
+   "command": "go test ./missing",
+   "exit": 1
+  },
+  {
+   "rule": "go-vet",
+   "needs": [
+    "go"
+   ],
+   "setup": "printf 'module x\\ngo 1.21\\n' > go.mod; ",
+   "command": "go vet ./missing",
+   "exit": 1
+  },
+  {
+   "rule": "go-vet",
+   "needs": [
+    "go"
+   ],
+   "setup": "printf 'module x\\ngo 1.21\\n' > go.mod; printf 'package x\\nimport \"fmt\"\\nfunc F() { fmt.Printf(\"%%%%d\", \"a\") }\\n' > x.go",
+   "command": "go vet .",
+   "exit": 1
+  },
+  {
+   "rule": "go-build",
+   "needs": [
+    "go"
+   ],
+   "setup": "printf 'module x\\ngo 1.21\\n' > go.mod; printf 'package x\\nfunc f() int { return \"a\" }\\n' > x.go",
+   "command": "go build .",
+   "exit": 1
+  },
+  {
+   "rule": "go-usage",
+   "needs": [
+    "go"
+   ],
+   "setup": "",
+   "command": "go no-such-command",
+   "exit": 2
+  },
+  {
+   "rule": "cargo-test-failed",
+   "needs": [
+    "cargo"
+   ],
+   "setup": "mkdir src; printf '[package]\\nname=\"x\"\\nversion=\"0.1.0\"\\nedition=\"2021\"\\n' > Cargo.toml; printf '#[test]\\nfn t() { assert!(false) }\\n' > src/lib.rs",
+   "command": "cargo test --offline -q",
+   "exit": 101
+  },
+  {
+   "rule": "cargo-test-failed",
+   "needs": [
+    "cargo"
+   ],
+   "setup": "mkdir src; printf '[package]\\nname=\"x\"\\nversion=\"0.1.0\"\\nedition=\"2021\"\\n' > Cargo.toml; echo 'fn g() -> i32 { \"a\" }' > src/lib.rs",
+   "command": "cargo test --offline -q",
+   "exit": 101
+  },
+  {
+   "rule": "cargo-failed",
+   "needs": [
+    "cargo"
+   ],
+   "setup": "mkdir src; printf '[package]\\nname=\"x\"\\nversion=\"0.1.0\"\\nedition=\"2021\"\\n' > Cargo.toml; echo 'fn g() -> i32 { \"a\" }' > src/lib.rs",
+   "command": "cargo build --offline -q",
+   "exit": 101
+  },
+  {
+   "rule": "cargo-fmt-check",
+   "needs": [
+    "cargo"
+   ],
+   "setup": "mkdir src; printf '[package]\\nname=\"x\"\\nversion=\"0.1.0\"\\nedition=\"2021\"\\n' > Cargo.toml; echo 'pub fn f()->i32{1}' > src/lib.rs",
+   "command": "cargo fmt --check",
+   "exit": 1
+  },
+  {
+   "rule": "terraform-plan-changes",
+   "needs": [
+    "terraform"
+   ],
+   "setup": "echo 'resource \"terraform_data\" \"x\" {}' > main.tf; terraform init -input=false",
+   "command": "terraform plan -input=false -detailed-exitcode",
+   "exit": 2
+  },
+  {
+   "rule": "terraform-plan-error",
+   "needs": [
+    "terraform"
+   ],
+   "setup": "echo 'x = 1' > main.tf",
+   "command": "terraform plan -input=false -detailed-exitcode",
+   "exit": 1
+  },
+  {
+   "rule": "terraform-fmt-check",
+   "needs": [
+    "terraform"
+   ],
+   "setup": "echo ' x  = 1' > main.tf",
+   "command": "terraform fmt -check",
+   "exit": 3
+  },
+  {
+   "rule": "shellcheck-issues",
+   "needs": [
+    "shellcheck"
+   ],
+   "setup": "printf '#!/bin/sh\\necho $x\\n' > s.sh",
+   "command": "shellcheck s.sh",
+   "exit": 1
+  },
+  {
+   "rule": "shellcheck-files",
+   "needs": [
+    "shellcheck"
+   ],
+   "setup": "",
+   "command": "shellcheck missing",
+   "exit": 2
+  },
+  {
+   "rule": "shellcheck-syntax",
+   "needs": [
+    "shellcheck"
+   ],
+   "setup": "",
+   "command": "shellcheck --bad",
+   "exit": 3
+  },
+  {
+   "rule": "shellcheck-options",
+   "needs": [
+    "shellcheck"
+   ],
+   "setup": "printf '#!/bin/sh\\necho $x\\n' > s.sh",
+   "command": "shellcheck --shell=foo s.sh",
+   "exit": 4
+  },
+  {
+   "rule": "make-question",
+   "needs": [
+    "make"
+   ],
+   "setup": "printf 'a: b\\n\\ttouch a\\nf:\\n\\tfalse\\n' > Makefile; touch b",
+   "command": "make -q a",
+   "exit": 1
+  },
+  {
+   "rule": "make-error",
+   "needs": [
+    "make"
+   ],
+   "setup": "printf 'a: b\\n\\ttouch a\\nf:\\n\\tfalse\\n' > Makefile; touch b",
+   "command": "make f",
+   "exit": 2
+  },
+  {
+   "rule": "make-error",
+   "needs": [
+    "make"
+   ],
+   "setup": "printf 'a: b\\n\\ttouch a\\nf:\\n\\tfalse\\n' > Makefile; touch b",
+   "command": "make missing",
+   "exit": 2
+  },
+  {
+   "rule": "npm-script",
+   "needs": [
+    "npm"
+   ],
+   "setup": "echo '{\"scripts\":{\"test\":\"exit 1\"}}' > package.json",
+   "command": "npm test",
+   "exit": 1
+  },
+  {
+   "rule": "npm-script",
+   "needs": [
+    "npm"
+   ],
+   "setup": "echo '{}' > package.json",
+   "command": "npm run missing",
+   "exit": 1
+  },
+  {
+   "rule": "cd-failed",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "cd missing",
+   "exit": 1
+  },
+  {
+   "rule": "cd-failed",
+   "needs": [
+    "dash"
+   ],
+   "setup": "",
+   "command": "dash -c 'cd missing'",
+   "exit": 2
+  },
+  {
+   "rule": "git-diff-check",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo 'a ' > f; git add f",
+   "command": "git diff --cached --check",
+   "exit": 2
+  },
+  {
+   "rule": "git-diff-check",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo 'a ' > f; git add f",
+   "command": "git diff --cached --check --exit-code",
+   "exit": 3
+  },
+  {
+   "rule": "git-diff-no-index",
+   "needs": [
+    "git"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "git diff --no-index a b",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-no-index",
+   "needs": [
+    "git"
+   ],
+   "setup": "echo hi > a; echo ho > b",
+   "command": "git diff --no-index a missing",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-differ",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo z >> f",
+   "command": "git diff --quiet",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-differ",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo z >> f",
+   "command": "git diff --exit-code",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-differ",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo z >> f",
+   "command": "git -C . diff --quiet",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-differ",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo z >> f",
+   "command": "git diff-index --quiet HEAD",
+   "exit": 1
+  },
+  {
+   "rule": "git-diff-differ",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; echo z >> f",
+   "command": "git diff-files --quiet",
+   "exit": 1
+  },
+  {
+   "rule": "git-grep-no-match",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git grep zz",
+   "exit": 1
+  },
+  {
+   "rule": "git-not-ancestor",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git merge-base --is-ancestor x HEAD",
+   "exit": 1
+  },
+  {
+   "rule": "git-show-ref-missing",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git show-ref --exists refs/heads/nope",
+   "exit": 2
+  },
+  {
+   "rule": "git-show-ref-no-match",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git show-ref nope",
+   "exit": 1
+  },
+  {
+   "rule": "git-show-ref-no-match",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git show-ref --verify --quiet refs/heads/nope",
+   "exit": 1
+  },
+  {
+   "rule": "git-not-ignored",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git check-ignore f",
+   "exit": 1
+  },
+  {
+   "rule": "git-config-unset",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git config --get no.such",
+   "exit": 1
+  },
+  {
+   "rule": "git-not-tracked",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git ls-files --error-unmatch nope",
+   "exit": 1
+  },
+  {
+   "rule": "git-ls-remote-none",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git ls-remote --exit-code . nope",
+   "exit": 2
+  },
+  {
+   "rule": "git-rev-parse-invalid",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git rev-parse --verify --quiet nope",
+   "exit": 1
+  },
+  {
+   "rule": "git-symbolic-ref-detached",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one; git checkout -q --detach",
+   "command": "git symbolic-ref -q HEAD",
+   "exit": 1
+  },
+  {
+   "rule": "git-merge-tree-conflict",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git merge-tree --write-tree HEAD x",
+   "exit": 1
+  },
+  {
+   "rule": "git-merge-stopped",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git merge x",
+   "exit": 1
+  },
+  {
+   "rule": "git-merge-stopped",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git rebase x",
+   "exit": 1
+  },
+  {
+   "rule": "git-merge-stopped",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git cherry-pick x",
+   "exit": 1
+  },
+  {
+   "rule": "git-merge-stopped",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one && git checkout -qb x && echo A > f && git commit -qam A && git checkout -q - && echo B > f && git commit -qam B",
+   "command": "git merge no-such-branch",
+   "exit": 1
+  },
+  {
+   "rule": "git-fatal",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git merge-base --is-ancestor HEAD nope",
+   "exit": 128
+  },
+  {
+   "rule": "git-fatal",
+   "needs": [
+    "git"
+   ],
+   "setup": "",
+   "command": "git log",
+   "exit": 128
+  },
+  {
+   "rule": "git-usage",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git status --bad",
+   "exit": 129
+  },
+  {
+   "rule": "git-usage",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && git config user.name t && git config user.email t@example.invalid && echo hi > f && git add f && git commit -qm one",
+   "command": "git diff --bad",
+   "exit": 129
+  },
+  {
+   "rule": "env-failed",
+   "needs": [
+    "env"
+   ],
+   "setup": "",
+   "command": "env --bad",
+   "exit": 125
+  },
+  {
+   "rule": "timeout-expired",
+   "needs": [
+    "timeout"
+   ],
+   "setup": "",
+   "command": "timeout 0.2 sleep 20",
+   "exit": 124
+  },
+  {
+   "rule": "timeout-failed",
+   "needs": [
+    "timeout"
+   ],
+   "setup": "",
+   "command": "timeout zz ls",
+   "exit": 125
+  },
+  {
+   "rule": "nice-failed",
+   "needs": [
+    "nice"
+   ],
+   "setup": "",
+   "command": "nice --bad",
+   "exit": 125
+  },
+  {
+   "rule": "nohup-failed",
+   "needs": [
+    "nohup"
+   ],
+   "setup": "",
+   "command": "nohup --bad",
+   "exit": 125
+  },
+  {
+   "rule": "stdbuf-failed",
+   "needs": [
+    "stdbuf"
+   ],
+   "setup": "",
+   "command": "stdbuf --bad",
+   "exit": 125
+  },
+  {
+   "rule": "python-module",
+   "needs": [
+    "python3"
+   ],
+   "setup": "",
+   "command": "python3 -m no_such_module",
+   "exit": 1
+  },
+  {
+   "rule": "not-executable",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "/etc/passwd",
+   "exit": 126
+  },
+  {
+   "rule": "not-found",
+   "needs": [
+    "bash"
+   ],
+   "setup": "",
+   "command": "no-such-program",
+   "exit": 127
+  },
+  {
+   "rule": "not-found",
+   "needs": [
+    "env"
+   ],
+   "setup": "",
+   "command": "env no-such-program",
+   "exit": 127
+  },
+  {
+   "rule": "not-found",
+   "needs": [
+    "xargs"
+   ],
+   "setup": "",
+   "command": "xargs no-such-program",
+   "exit": 127
+  },
+  {
+   "rule": "signal",
+   "needs": [
+    "sh"
+   ],
+   "setup": "",
+   "command": "sh -c 'kill -9 $$'",
+   "exit": 137
+  },
+  {
+   "rule": "signal",
+   "needs": [
+    "sh"
+   ],
+   "setup": "",
+   "command": "sh -c 'kill -15 $$'",
+   "exit": 143
+  },
+  {
+   "rule": "signal",
+   "needs": [
+    "timeout"
+   ],
+   "setup": "",
+   "command": "timeout --preserve-status 0.2 sleep 20",
+   "exit": 143
+  }
+ ]
+}

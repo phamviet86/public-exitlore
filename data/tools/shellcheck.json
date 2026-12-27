@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "shellcheck",
+  "commands": [
+    "shellcheck"
+  ],
+  "summary": "Shell script linter.",
+  "rules": [
+    {
+      "id": "shellcheck-issues",
+      "exit": [
+        1
+      ],
+      "class": "finding",
+      "meaning": "All files were scanned and there are issues.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "shellcheck s.sh",
+            "exit": 1,
+            "version": "shellcheck: version: 0.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shellcheck-files",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Some files could not be processed.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "shellcheck missing",
+            "exit": 2,
+            "version": "shellcheck: version: 0.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shellcheck-syntax",
+      "exit": [
+        3
+      ],
+      "class": "error",
+      "meaning": "Invalid option syntax.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "shellcheck --bad",
+            "exit": 3,
+            "version": "shellcheck: version: 0.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shellcheck-options",
+      "exit": [
+        4
+      ],
+      "class": "error",
+      "meaning": "Invalid option value, for example an unknown shell.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "shellcheck --shell=foo s.sh",
+            "exit": 4,
+            "version": "shellcheck: version: 0.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "ruff",
+  "commands": [
+    "ruff"
+  ],
+  "summary": "Python linter and formatter.",
+  "subcommands": true,
+  "global_value_flags": [
+    "--config"
+  ],
+  "rules": [
+    {
+      "id": "ruff-violations",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "check"
+        ]
+      },
+      "class": "finding",
+      "meaning": "Violations were found. A missing file is also reported this way, as E902.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://docs.astral.sh/ruff/linter/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "ruff check --no-cache a.py",
+            "exit": 1,
+            "version": "ruff: ruff 0.16.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "ruff check --no-cache missing.py",
+            "exit": 1,
+            "version": "ruff: ruff 0.16.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruff-check-error",
+      "exit": [
+        2
+      ],
+      "when": {
+        "subcommand": [
+          "check"
+        ]
+      },
+      "class": "error",
+      "meaning": "ruff stopped because of its configuration, its options or an internal error.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://docs.astral.sh/ruff/linter/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "ruff check --bad",
+            "exit": 2,
+            "version": "ruff: ruff 0.16.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruff-format-check",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "format"
+        ],
+        "any_flag": [
+          "--check",
+          "--diff"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With --check: some files are not formatted.",
+      "next": "Run \"ruff format\" without --check.",
+      "docs": "https://docs.astral.sh/ruff/formatter/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "ruff format --no-cache --check a.py",
+            "exit": 1,
+            "version": "ruff: ruff 0.16.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ruff-format-error",
+      "exit": [
+        2
+      ],
+      "when": {
+        "subcommand": [
+          "format"
+        ]
+      },
+      "class": "error",
+      "meaning": "ruff could not format, for example because a file does not parse.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://docs.astral.sh/ruff/formatter/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "ruff format --no-cache a.py",
+            "exit": 2,
+            "version": "ruff: ruff 0.16.9",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

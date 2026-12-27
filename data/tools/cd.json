@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "cd",
+  "commands": [
+    "cd"
+  ],
+  "summary": "Change directory.",
+  "rules": [
+    {
+      "id": "cd-failed",
+      "exit": [
+        1,
+        2
+      ],
+      "class": "error",
+      "meaning": "The directory could not be entered.",
+      "next": "Check the path. The steps after \"&&\" did not run.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cd missing",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "dash -c 'cd missing'",
+            "exit": 2,
+            "version": "dash 0.5.12-6ubuntu5",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "bash": "Checked on 5.2: 1.",
+    "dash": "Checked: 2."
+  }
+}

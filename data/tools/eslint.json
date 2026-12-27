@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "eslint",
+  "commands": [
+    "eslint"
+  ],
+  "summary": "JavaScript linter.",
+  "rules": [
+    {
+      "id": "eslint-problems",
+      "exit": [
+        1
+      ],
+      "class": "finding",
+      "meaning": "Linting worked and found at least one error, or more warnings than --max-warnings allows. A file that does not parse is reported this way too.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://eslint.org/docs/latest/use/command-line-interface",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "eslint u.js",
+            "exit": 1,
+            "version": "eslint: v10.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eslint-crash",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Linting did not work because of the configuration, the options or an internal error.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://eslint.org/docs/latest/use/command-line-interface",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "eslint missing.js",
+            "exit": 2,
+            "version": "eslint: v10.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "eslint --bad",
+            "exit": 2,
+            "version": "eslint: v10.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

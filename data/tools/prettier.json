@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "prettier",
+  "commands": [
+    "prettier"
+  ],
+  "summary": "Code formatter.",
+  "rules": [
+    {
+      "id": "prettier-unformatted",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "--check",
+          "-c",
+          "--list-different",
+          "-l"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With --check or --list-different: some files are not formatted.",
+      "next": "Run prettier with --write.",
+      "docs": "https://prettier.io/docs/cli",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "prettier --check a.js",
+            "exit": 1,
+            "version": "prettier: 3.8.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "prettier -l a.js",
+            "exit": 1,
+            "version": "prettier: 3.8.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prettier-error",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "prettier could not finish, for example a syntax error or no matching file.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://prettier.io/docs/cli",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "prettier --check a.js",
+            "exit": 2,
+            "version": "prettier: 3.8.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "prettier missing.js",
+            "exit": 2,
+            "version": "prettier: 3.8.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

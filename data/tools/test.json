@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "test",
+  "commands": [
+    "test",
+    "["
+  ],
+  "summary": "Evaluate a condition.",
+  "rules": [
+    {
+      "id": "test-false",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "The condition is false.",
+      "next": "Use \"false\" as the answer. A missing file can still matter to the task.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/test.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "test -f missing",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "[ 1 = 2 ]",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "/usr/bin/test -f missing",
+            "exit": 1,
+            "version": "test: unknown",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "test-error",
+      "exit": [
+        {
+          "from": 2,
+          "to": 125
+        }
+      ],
+      "class": "error",
+      "meaning": "The expression is invalid, for example text where a number is needed.",
+      "next": "Fix the expression. Check that variables are quoted and not empty.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/test.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "test 1 -eq x",
+            "exit": 2,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "[ 1 = 2",
+            "exit": 2,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "busybox": "Checked on 1.36.1: 2 for a bad number."
+  }
+}

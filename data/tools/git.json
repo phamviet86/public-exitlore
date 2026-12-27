@@ -1,0 +1,646 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "git",
+  "commands": [
+    "git"
+  ],
+  "summary": "Version control.",
+  "subcommands": true,
+  "global_value_flags": [
+    "-C",
+    "-c",
+    "--git-dir",
+    "--work-tree",
+    "--namespace",
+    "--config-env"
+  ],
+  "subcommand_value_flags": {
+    "diff": [
+      "-S",
+      "-G",
+      "-O",
+      "-U",
+      "-l",
+      "-M",
+      "-C",
+      "-B"
+    ],
+    "diff-index": [
+      "-S",
+      "-G",
+      "-O",
+      "-U",
+      "-l",
+      "-M",
+      "-C",
+      "-B"
+    ],
+    "diff-files": [
+      "-S",
+      "-G",
+      "-O",
+      "-U",
+      "-l",
+      "-M",
+      "-C",
+      "-B"
+    ],
+    "diff-tree": [
+      "-S",
+      "-G",
+      "-O",
+      "-U",
+      "-l",
+      "-M",
+      "-C",
+      "-B"
+    ],
+    "config": [
+      "--type",
+      "--default"
+    ]
+  },
+  "rules": [
+    {
+      "id": "git-diff-check",
+      "exit": [
+        2,
+        3
+      ],
+      "when": {
+        "subcommand": [
+          "diff"
+        ],
+        "any_flag": [
+          "--check"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With --check: whitespace errors or conflict markers were found.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://git-scm.com/docs/git-diff",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git diff --cached --check",
+            "exit": 2,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff --cached --check --exit-code",
+            "exit": 3,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-diff-no-index",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "diff"
+        ],
+        "any_flag": [
+          "--no-index"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "With --no-index: the files differ, or one could not be read. Both give 1.",
+      "next": "Look for \"error:\" in the output.",
+      "docs": "https://git-scm.com/docs/git-diff",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git diff --no-index a b",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff --no-index a missing",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-diff-differ",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "diff",
+          "diff-index",
+          "diff-files",
+          "diff-tree"
+        ],
+        "any_flag": [
+          "--quiet",
+          "--exit-code"
+        ]
+      },
+      "class": "answer",
+      "meaning": "There are differences.",
+      "next": "Run the command without --quiet to see them.",
+      "docs": "https://git-scm.com/docs/git-diff",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git diff --quiet",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff --exit-code",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git -C . diff --quiet",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff-index --quiet HEAD",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff-files --quiet",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-grep-no-match",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "grep"
+        ]
+      },
+      "class": "answer",
+      "meaning": "No line matched.",
+      "next": "Report that nothing matched. git grep searches tracked files only.",
+      "docs": "https://git-scm.com/docs/git-grep",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git grep zz",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-not-ancestor",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "merge-base"
+        ],
+        "any_flag": [
+          "--is-ancestor"
+        ]
+      },
+      "class": "answer",
+      "meaning": "The first commit is not an ancestor of the second.",
+      "next": "Use \"no\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-merge-base",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git merge-base --is-ancestor x HEAD",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-show-ref-missing",
+      "exit": [
+        2
+      ],
+      "when": {
+        "subcommand": [
+          "show-ref"
+        ],
+        "any_flag": [
+          "--exists"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With --exists: the reference does not exist.",
+      "next": "Use \"no\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-show-ref",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git show-ref --exists refs/heads/nope",
+            "exit": 2,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-show-ref-exists-error",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "show-ref"
+        ],
+        "any_flag": [
+          "--exists"
+        ]
+      },
+      "class": "error",
+      "meaning": "With --exists: looking up the reference failed.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://git-scm.com/docs/git-show-ref",
+      "evidence": {
+        "method": "documentation"
+      }
+    },
+    {
+      "id": "git-show-ref-no-match",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "show-ref"
+        ]
+      },
+      "class": "answer",
+      "meaning": "No reference matched.",
+      "next": "Use \"no such reference\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-show-ref",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git show-ref nope",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git show-ref --verify --quiet refs/heads/nope",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-not-ignored",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "check-ignore"
+        ]
+      },
+      "class": "answer",
+      "meaning": "None of the paths is ignored.",
+      "next": "Use \"not ignored\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-check-ignore",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git check-ignore f",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-config-unset",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "config"
+        ],
+        "any_flag": [
+          "--get",
+          "--get-all"
+        ],
+        "no_flag": [
+          "--file",
+          "-f",
+          "--blob"
+        ],
+        "operand_pattern": "^[A-Za-z][A-Za-z0-9-]*\\.(.*\\.)?[A-Za-z][A-Za-z0-9-]*$"
+      },
+      "class": "answer",
+      "meaning": "The key is not set.",
+      "next": "Use \"not set\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-config",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git config --get no.such",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-not-tracked",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "ls-files"
+        ],
+        "any_flag": [
+          "--error-unmatch"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With --error-unmatch: a path is not tracked.",
+      "next": "Use \"not tracked\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-ls-files",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git ls-files --error-unmatch nope",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-ls-remote-none",
+      "exit": [
+        2
+      ],
+      "when": {
+        "subcommand": [
+          "ls-remote"
+        ],
+        "any_flag": [
+          "--exit-code"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With --exit-code: the remote has no matching reference.",
+      "next": "Use \"no such reference\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-ls-remote",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git ls-remote --exit-code . nope",
+            "exit": 2,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-rev-parse-invalid",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "rev-parse"
+        ],
+        "any_flag": [
+          "--quiet",
+          "-q"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With --verify --quiet: the name is not a valid object.",
+      "next": "Use \"no such object\" as the answer.",
+      "docs": "https://git-scm.com/docs/git-rev-parse",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git rev-parse --verify --quiet nope",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-symbolic-ref-detached",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "symbolic-ref"
+        ],
+        "any_flag": [
+          "--quiet",
+          "-q"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With --quiet: the name is not a symbolic reference, for example a detached HEAD.",
+      "next": "Use this as the answer.",
+      "docs": "https://git-scm.com/docs/git-symbolic-ref",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git symbolic-ref -q HEAD",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-merge-tree-conflict",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "merge-tree"
+        ],
+        "any_flag": [
+          "--write-tree"
+        ]
+      },
+      "class": "finding",
+      "meaning": "The merge has conflicts.",
+      "next": "Read the conflicted paths in the output.",
+      "docs": "https://git-scm.com/docs/git-merge-tree",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git merge-tree --write-tree HEAD x",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-merge-stopped",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "merge",
+          "rebase",
+          "cherry-pick",
+          "revert",
+          "pull",
+          "stash",
+          "am"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "Often a merge conflict, but other failures, such as a wrong branch name, also give 1.",
+      "next": "Run \"git status\". Resolve the conflict or abort. The work is not finished.",
+      "docs": "https://git-scm.com/docs/git-merge",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git merge x",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git rebase x",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git cherry-pick x",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git merge no-such-branch",
+            "exit": 1,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-fatal",
+      "exit": [
+        128
+      ],
+      "class": "error",
+      "meaning": "Fatal error. This is not a signal.",
+      "next": "Read the line that starts with \"fatal:\" or \"error:\".",
+      "docs": "https://git-scm.com/docs/api-error-handling",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git merge-base --is-ancestor HEAD nope",
+            "exit": 128,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git log",
+            "exit": 128,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-usage",
+      "exit": [
+        129
+      ],
+      "class": "error",
+      "meaning": "Wrong usage. This is not SIGHUP.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://git-scm.com/docs/api-error-handling",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "git status --bad",
+            "exit": 129,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "git diff --bad",
+            "exit": 129,
+            "version": "git: git version 2.43.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "Checked on 2.43.0. \"git diff\" without --quiet or --exit-code returns 0 for differences. An alias or an external diff program can change the codes."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "terraform",
+  "commands": [
+    "terraform"
+  ],
+  "summary": "Infrastructure as code.",
+  "subcommands": true,
+  "single_dash_long": true,
+  "rules": [
+    {
+      "id": "terraform-plan-changes",
+      "exit": [
+        2
+      ],
+      "when": {
+        "subcommand": [
+          "plan"
+        ],
+        "any_flag": [
+          "-detailed-exitcode",
+          "--detailed-exitcode"
+        ]
+      },
+      "class": "answer",
+      "meaning": "With -detailed-exitcode: the plan worked and there are changes to apply.",
+      "next": "Read the plan.",
+      "docs": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "terraform plan -input=false -detailed-exitcode",
+            "exit": 2,
+            "version": "terraform: Terraform v1.9.8",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terraform-plan-error",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "plan"
+        ]
+      },
+      "class": "error",
+      "meaning": "The plan failed.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "terraform plan -input=false -detailed-exitcode",
+            "exit": 1,
+            "version": "terraform: Terraform v1.9.8",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terraform-fmt-check",
+      "exit": [
+        3
+      ],
+      "when": {
+        "subcommand": [
+          "fmt"
+        ],
+        "any_flag": [
+          "-check",
+          "--check"
+        ]
+      },
+      "class": "finding",
+      "meaning": "With -check: some files are not formatted.",
+      "next": "Run \"terraform fmt\".",
+      "docs": "https://developer.hashicorp.com/terraform/cli/commands/fmt",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "terraform fmt -check",
+            "exit": 3,
+            "version": "terraform: Terraform v1.9.8",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "Checked on 1.9.8: \"terraform\" without a subcommand prints its help and returns 127."
+  }
+}

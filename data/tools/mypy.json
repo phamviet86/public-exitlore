@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "mypy",
+  "commands": [
+    "mypy"
+  ],
+  "summary": "Python type checker.",
+  "rules": [
+    {
+      "id": "mypy-errors",
+      "exit": [
+        1
+      ],
+      "class": "finding",
+      "meaning": "Type errors were found.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://mypy.readthedocs.io/en/stable/command_line.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "mypy a.py",
+            "exit": 1,
+            "version": "mypy: mypy 2.3.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mypy-blocked",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Checking stopped: bad option, missing file or a syntax error in the code.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://mypy.readthedocs.io/en/stable/command_line.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "mypy a.py",
+            "exit": 2,
+            "version": "mypy: mypy 2.3.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "mypy --bad",
+            "exit": 2,
+            "version": "mypy: mypy 2.3.1 (compiled: yes)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "The manual page does not list the codes. They come from running mypy 2.3.1."
+  }
+}

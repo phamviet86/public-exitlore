@@ -1,0 +1,17 @@
+{
+  "name": "exitlore",
+  "version": "0.1.0",
+  "description": "What the exit codes of common command-line tools mean, as verified data with a reference classifier.",
+  "license": "MIT",
+  "author": "phamviet86",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "exitlore": "bin/exitlore.js" },
+  "exports": { ".": "./src/exitlore.js", "./data/*": "./data/*", "./vectors/*": "./vectors/*" },
+  "files": ["bin", "src", "data", "schema", "vectors", "skills", "examples"],
+  "repository": { "type": "git", "url": "git+https://github.com/phamviet86/public-exitlore.git" },
+  "scripts": {
+    "test": "node --test 'tests/*.test.js' && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "benchmark": "node scripts/benchmark.js"
+  }
+}

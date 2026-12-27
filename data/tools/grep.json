@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "grep",
+  "commands": [
+    "grep",
+    "egrep",
+    "fgrep"
+  ],
+  "summary": "Search text for a pattern.",
+  "rules": [
+    {
+      "id": "grep-no-match",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "No line was selected.",
+      "next": "Report that nothing matched. Do not retry the same search.",
+      "docs": "https://man7.org/linux/man-pages/man1/grep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "grep zz a",
+            "exit": 1,
+            "version": "grep: grep (GNU grep) 3.11",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "grep -c zz a",
+            "exit": 1,
+            "version": "grep: grep (GNU grep) 3.11",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grep-error",
+      "exit": [
+        {
+          "from": 2,
+          "to": 125
+        }
+      ],
+      "class": "error",
+      "meaning": "An error occurred, for example a missing file or a bad pattern. Matches may still have been printed.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://man7.org/linux/man-pages/man1/grep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "grep zz missing",
+            "exit": 2,
+            "version": "grep: grep (GNU grep) 3.11",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "grep '\\(' a",
+            "exit": 2,
+            "version": "grep: grep (GNU grep) 3.11",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "grep hi a missing",
+            "exit": 2,
+            "version": "grep: grep (GNU grep) 3.11",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "gnu": "With -q, a match gives 0 even if an error occurred. -s hides the message about a missing file but not the code. The meaning of the code with -L changed between versions of GNU grep.",
+    "bsd": "FreeBSD and macOS document an error as \"greater than 1\".",
+    "busybox": "Checked on 1.36.1: 1 for no match, 2 for a missing file."
+  }
+}

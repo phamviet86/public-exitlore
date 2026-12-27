@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "rg",
+  "commands": [
+    "rg"
+  ],
+  "summary": "ripgrep: search text for a pattern.",
+  "rules": [
+    {
+      "id": "rg-no-match",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "No match was found and no error occurred. With --files, no file was listed.",
+      "next": "Report that nothing matched. ripgrep skips ignored and hidden files unless told otherwise.",
+      "docs": "https://raw.githubusercontent.com/BurntSushi/ripgrep/master/crates/core/flags/doc/template.rg.1",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "rg zz a",
+            "exit": 1,
+            "version": "rg: ripgrep 14.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "rg --files -g '*.zz' .",
+            "exit": 1,
+            "version": "rg: ripgrep 14.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rg-error",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "An error occurred. Matches may still have been printed.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://raw.githubusercontent.com/BurntSushi/ripgrep/master/crates/core/flags/doc/template.rg.1",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "rg zz missing",
+            "exit": 2,
+            "version": "rg: ripgrep 14.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "rg '(' a",
+            "exit": 2,
+            "version": "rg: ripgrep 14.1.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {}
+}

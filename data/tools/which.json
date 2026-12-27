@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "which",
+  "commands": [
+    "which"
+  ],
+  "summary": "Find a program in PATH.",
+  "rules": [
+    {
+      "id": "which-missing",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "At least one name was not found in PATH.",
+      "next": "The program is not installed or not in PATH.",
+      "docs": "https://manpages.debian.org/bookworm/debianutils/which.debianutils.1.en.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "which no-such-program",
+            "exit": 1,
+            "version": "which: Usage: /usr/bin/which [-as] args",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "which-other",
+      "exit": [
+        2
+      ],
+      "class": "unknown",
+      "meaning": "Debian which: invalid option. GNU which: two names were not found.",
+      "next": "Read the output, or use \"command -v\" instead.",
+      "docs": "https://manpages.debian.org/bookworm/debianutils/which.debianutils.1.en.html",
+      "evidence": {
+        "method": "documentation"
+      }
+    }
+  ],
+  "platform_notes": {
+    "debian": "Checked: 1 when a name is missing, 2 for a bad option.",
+    "gnu": "GNU which counts the names that were not found. This was not checked here.",
+    "busybox": "Checked on 1.36.1: 1 for a missing name."
+  }
+}

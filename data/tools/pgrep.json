@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "pgrep",
+  "commands": [
+    "pgrep"
+  ],
+  "summary": "Find processes by name.",
+  "rules": [
+    {
+      "id": "pgrep-none",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "No process matched.",
+      "next": "The process is not running, or the pattern does not fit its name.",
+      "docs": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pgrep no-such-proc",
+            "exit": 1,
+            "version": "pgrep: pgrep from procps-ng 4.0.4",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pgrep-usage",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Syntax error on the command line.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pgrep",
+            "exit": 2,
+            "version": "pgrep: pgrep from procps-ng 4.0.4",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pgrep-fatal",
+      "exit": [
+        3
+      ],
+      "class": "error",
+      "meaning": "Fatal error, for example out of memory.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://man7.org/linux/man-pages/man1/pgrep.1.html",
+      "evidence": {
+        "method": "documentation"
+      }
+    }
+  ],
+  "platform_notes": {
+    "procps": "For pkill the manual adds \"or none of them could be signalled\" to code 1, so pkill has its own file."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "xargs",
+  "commands": [
+    "xargs"
+  ],
+  "summary": "Build and run commands from input.",
+  "rules": [
+    {
+      "id": "xargs-child-status",
+      "exit": [
+        123
+      ],
+      "class": "unknown",
+      "meaning": "At least one started command failed with a code other than 255. xargs does not say which code.",
+      "next": "If the command was grep or diff this may only mean no match. Run it on fewer items to find out.",
+      "docs": "https://man7.org/linux/man-pages/man1/xargs.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "xargs grep zz < list",
+            "exit": 123,
+            "version": "xargs: xargs (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xargs-child-255",
+      "exit": [
+        124
+      ],
+      "class": "error",
+      "meaning": "A started command returned 255, so xargs stopped.",
+      "next": "Some items were not processed. Read the message.",
+      "docs": "https://man7.org/linux/man-pages/man1/xargs.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "xargs sh -c 'exit 255' < list",
+            "exit": 124,
+            "version": "xargs: xargs (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xargs-child-signal",
+      "exit": [
+        125
+      ],
+      "class": "error",
+      "meaning": "A started command was killed by a signal.",
+      "next": "Some items may not have been processed.",
+      "docs": "https://man7.org/linux/man-pages/man1/xargs.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "xargs sh -c 'kill -9 $$' < list",
+            "exit": 125,
+            "version": "xargs: xargs (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "xargs-other",
+      "exit": [
+        1
+      ],
+      "class": "unknown",
+      "meaning": "GNU xargs: some other error. BSD xargs: any error, including a failed command.",
+      "next": "Read the messages.",
+      "docs": "https://man.freebsd.org/cgi/man.cgi?query=xargs",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "xargs --bad",
+            "exit": 1,
+            "version": "xargs: xargs (GNU findutils) 4.9.0",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "gnu": "Uses 123, 124 and 125 as listed.",
+    "bsd": "FreeBSD documents 126, 127 and 1 for any other error.",
+    "busybox": "Checked on 1.36.1: 123 for a failed command, 124 after a 255."
+  }
+}

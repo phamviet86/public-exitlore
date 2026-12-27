@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "pytest",
+  "commands": [
+    "pytest",
+    "py.test"
+  ],
+  "summary": "Python test runner.",
+  "rules": [
+    {
+      "id": "pytest-failed",
+      "exit": [
+        1
+      ],
+      "class": "finding",
+      "meaning": "Tests ran and some failed.",
+      "next": "Read the failures.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pytest -q test_a.py",
+            "exit": 1,
+            "version": "pytest: pytest 9.1.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pytest-interrupted",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "The run was interrupted. An error while collecting tests, such as a syntax error, also gives 2.",
+      "next": "Read the error. The tests did not all run.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pytest -q test_a.py",
+            "exit": 2,
+            "version": "pytest: pytest 9.1.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pytest-internal",
+      "exit": [
+        3
+      ],
+      "class": "error",
+      "meaning": "Internal error in pytest or a plugin.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "documentation"
+      }
+    },
+    {
+      "id": "pytest-usage",
+      "exit": [
+        4
+      ],
+      "class": "error",
+      "meaning": "pytest was used incorrectly, for example with a missing path.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pytest -q missing.py",
+            "exit": 4,
+            "version": "pytest: pytest 9.1.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pytest-none",
+      "exit": [
+        5
+      ],
+      "class": "finding",
+      "meaning": "No tests were collected, so nothing was tested.",
+      "next": "Check the path, the -k or -m filter and the file names. Do not report this as passing.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "pytest -q test_a.py",
+            "exit": 5,
+            "version": "pytest: pytest 9.1.1",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pytest-warnings",
+      "exit": [
+        6
+      ],
+      "class": "finding",
+      "meaning": "The number of warnings exceeded --max-warnings.",
+      "next": "Read the reported problems and fix them.",
+      "docs": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "evidence": {
+        "method": "documentation"
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "Plugins can change the code."
+  }
+}

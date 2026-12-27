@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "diff",
+  "commands": [
+    "diff"
+  ],
+  "summary": "Compare files line by line.",
+  "rules": [
+    {
+      "id": "diff-differ",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "The inputs differ.",
+      "next": "Use the printed differences.",
+      "docs": "https://man7.org/linux/man-pages/man1/diff.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "diff a b",
+            "exit": 1,
+            "version": "diff: diff (GNU diffutils) 3.10",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "diff-error",
+      "exit": [
+        {
+          "from": 2,
+          "to": 125
+        }
+      ],
+      "class": "error",
+      "meaning": "diff had trouble, for example a missing file.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://man7.org/linux/man-pages/man1/diff.1.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "diff a missing",
+            "exit": 2,
+            "version": "diff: diff (GNU diffutils) 3.10",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "busybox": "Checked on 1.36.1: 1 for a difference, 2 for a missing file."
+  }
+}

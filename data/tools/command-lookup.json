@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "command-lookup",
+  "commands": [
+    "command",
+    "type"
+  ],
+  "summary": "The lookups \"command -v\", \"command -V\" and \"type\".",
+  "rules": [
+    {
+      "id": "command-lookup-missing",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "The name was not found.",
+      "next": "The program is not installed or not in PATH.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "command -v no-such-program",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "type no-such-program",
+            "exit": 1,
+            "version": "bash: GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "command-lookup-127",
+      "exit": [
+        127
+      ],
+      "class": "unknown",
+      "meaning": "dash and busybox sh return 127 when the name is not found. Other shells return 1, and then 127 means something else.",
+      "next": "Check which shell ran the command.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/command.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "dash -c 'command -v no-such-program'",
+            "exit": 127,
+            "version": "dash 0.5.12-6ubuntu5",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "bash": "Checked on 5.2: 1.",
+    "zsh": "Checked on 5.9: 1.",
+    "dash": "Checked: 127.",
+    "busybox": "Checked on 1.36.1: 127."
+  }
+}

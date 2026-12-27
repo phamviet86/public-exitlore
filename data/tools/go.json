@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "go",
+  "commands": [
+    "go"
+  ],
+  "summary": "Go toolchain.",
+  "subcommands": true,
+  "single_dash_long": true,
+  "global_value_flags": [
+    "-C"
+  ],
+  "rules": [
+    {
+      "id": "go-test-failed",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "test"
+        ]
+      },
+      "class": "finding",
+      "meaning": "A test failed or a package did not build. A wrong package path also gives 1, marked \"[setup failed]\".",
+      "next": "Read the output to see which it was.",
+      "docs": "https://pkg.go.dev/cmd/go",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "go test .",
+            "exit": 1,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "go test ./missing",
+            "exit": 1,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-vet",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "vet"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "go vet reported problems, or a package did not load or compile.",
+      "next": "Read the output to see which it was.",
+      "docs": "https://pkg.go.dev/cmd/vet",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "go vet ./missing",
+            "exit": 1,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "go vet .",
+            "exit": 1,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-build",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "build",
+          "install"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "The code did not compile, or the package could not be loaded.",
+      "next": "Read the output to see which it was.",
+      "docs": "https://pkg.go.dev/cmd/go",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "go build .",
+            "exit": 1,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "go-usage",
+      "exit": [
+        2
+      ],
+      "class": "error",
+      "meaning": "Unknown command or flag.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://pkg.go.dev/cmd/go",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "go no-such-command",
+            "exit": 2,
+            "version": "go: go version go1.24.7 linux/amd64",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "all": "\"go run\" returns 1 for a program that fails, whatever its own code was."
+  }
+}

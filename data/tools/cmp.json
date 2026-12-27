@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/tool.schema.json",
+  "tool": "cmp",
+  "commands": [
+    "cmp"
+  ],
+  "summary": "Compare files byte by byte.",
+  "rules": [
+    {
+      "id": "cmp-differ",
+      "exit": [
+        1
+      ],
+      "class": "answer",
+      "meaning": "The files differ.",
+      "next": "Use the result as the answer.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cmp a b",
+            "exit": 1,
+            "version": "cmp: cmp (GNU diffutils) 3.10",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmp-error",
+      "exit": [
+        {
+          "from": 2,
+          "to": 125
+        }
+      ],
+      "class": "error",
+      "meaning": "An error occurred, for example a missing file.",
+      "next": "Read the error message and correct the arguments or files.",
+      "docs": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cmp.html",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
+            "command": "cmp a missing",
+            "exit": 2,
+            "version": "cmp: cmp (GNU diffutils) 3.10",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    }
+  ],
+  "platform_notes": {
+    "busybox": "Checked on 1.36.1: 1 for a difference, 2 for a missing file."
+  }
+}

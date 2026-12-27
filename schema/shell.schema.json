@@ -20,7 +20,8 @@
       "items": {
         "type": "string",
         "minLength": 1
-      }
+      },
+      "description": "Last folder of a path that is read as the known tool, unless the tool has a rule of class \"answer\"."
     },
     "always_zero": {
       "type": "array",
@@ -143,6 +144,14 @@
         "minLength": 1
       },
       "description": "Commands that fail only when their output cannot be written."
+    },
+    "system_directories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Folders whose programs are read as the known tool, wrapper or shell."
     }
   },
   "required": [
@@ -153,7 +162,8 @@
     "explicit_exit",
     "state_changers",
     "codes",
-    "signals"
+    "signals",
+    "system_directories"
   ],
   "additionalProperties": false,
   "$defs": {

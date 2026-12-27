@@ -35,8 +35,9 @@ Written by \`node scripts/benchmark.js\`. Do not edit by hand.
 
 **Read the zeros with care.** An earlier version of this file also showed zero hidden
 errors for exitlore. An independent review then found real failures with code 1 that
-exitlore called an answer, in both classifiers. \`tests/review-cases.json\` holds 35 such
-commands: 30 from the review and 5 found while fixing them. The vectors were written
+exitlore called an answer, in both classifiers. \`tests/review-cases.json\` holds these
+commands and a few found while fixing them. A second independent check found five more
+holes, which are fixed too, so more may exist. The vectors were written
 by this project and did not contain those cases. They do now, and the classifier accepts only constructs on an allowlist, but the zeros still show no more
 than that the tests pass. They are not an independent score. The useful part is what
 simple name matching gets wrong on the same commands.

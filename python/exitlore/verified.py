@@ -242,7 +242,7 @@ class Reader:
             if name in SHELLS:
                 return self.shell_command(name, args)
             if name in ("test", "[") or text == "[[":
-                return self.condition(text, args)
+                return self.condition(name, args)
             if name in verified["external_tools"] or name in verified["external_programs"] or "/" in text:
                 return
             if not wrapped and text in verified["plain_builtins"]:
@@ -283,7 +283,7 @@ class Reader:
     def condition(self, name, args):
         what = "a condition that exitlore has not verified"
         double = name == "[["
-        if name != "test" and not name.endswith("/test"):
+        if name != "test":
             if not args or args[-1].text != ("]]" if double else "]"):
                 refuse(what)
             args = args[:-1]

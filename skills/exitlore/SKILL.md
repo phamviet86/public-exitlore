@@ -32,7 +32,8 @@ is missing. Say so when the task depends on it.
 ## Without the tool
 
 - 1 is usually an ordinary answer for `grep`, `rg`, `diff`, `cmp`, `test`, `pgrep`,
-  `git diff --quiet`, `git grep` and `jq -e`. 2 is an error for the first five.
+  `git diff --quiet`, `git grep` and `jq -e`. Check standard error first for the last
+  two. 2 is an error for the first five.
 - In `a && b`, the code may come from `a`. In `a | b` it comes from `b`, unless
   `pipefail` is set.
 - A failed redirection such as `grep x < missing` also gives 1 in bash.

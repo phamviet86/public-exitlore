@@ -212,8 +212,14 @@ def program_result(name, args, code, ctx):
 def program_name(text):
     if "/" not in text:
         return text
-    parts = text.split("/")
-    return parts[-1] if parts[-2] in load_data()["shell"]["program_directories"] else text
+    data = load_data()
+    folder, name = text.rsplit("/", 1)
+    if folder in data["shell"]["system_directories"]:
+        return name
+    # "bin/test" is often a script of the project, so it never gives an answer.
+    known = folder.split("/")[-1] in data["shell"]["program_directories"]
+    tool = data["tool_by_name"].get(name) if known else None
+    return name if tool and all(rule["class"] != "answer" for rule in tool["rules"]) else text
 
 
 def skip_options(wrapper, args):

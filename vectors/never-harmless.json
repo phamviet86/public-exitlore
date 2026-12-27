@@ -508,6 +508,84 @@
    "exits": [
     1
    ]
+  },
+  {
+   "command": "bin/test unit",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "./bin/test",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "timeout 5 bin/test unit",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "command bin/test",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "x=$(bin/test unit)",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "bin/grep x f",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "jq -e .a m.json",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "git grep --cached foo",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "grep -m 0 foo missing",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "grep -m0 '(' missing",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "rg --max-count=0 foo missing",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "rg --max-depth 0 foo .",
+   "exits": [
+    1
+   ]
+  },
+  {
+   "command": "make -q -k -f mk1 -f missing",
+   "exits": [
+    1
+   ]
   }
  ]
 }

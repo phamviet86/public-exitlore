@@ -23,8 +23,13 @@
       ],
       "when": {
         "any_flag": [
-          "-e",
-          "--exit-status"
+          "-n",
+          "--null-input",
+          "-s",
+          "--slurp"
+        ],
+        "every_flag": [
+          "-e"
         ],
         "no_text": [
           "halt",
@@ -61,14 +66,53 @@
         ]
       },
       "class": "answer",
-      "meaning": "With -e: the last output was false or null.",
+      "meaning": "With -e, and -n or -s: the output was false or null.",
       "next": "Use \"false or null\" as the answer. The key may be missing.",
       "docs": "https://jqlang.org/manual/",
       "evidence": {
         "method": "run",
         "runs": [
           {
+            "command": "jq -n -e false",
+            "exit": 1,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "jq -s -e '.[0].a' j",
+            "exit": 1,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jq-exit-status-unsure",
+      "exit": [
+        1
+      ],
+      "when": {
+        "any_flag": [
+          "-e",
+          "--exit-status"
+        ]
+      },
+      "class": "unknown",
+      "meaning": "With -e: the last output was false or null. But an earlier input may have failed; check standard error.",
+      "next": "Check standard error. With -s or -n the filter runs once, and an error gives another code.",
+      "docs": "https://jqlang.org/manual/",
+      "evidence": {
+        "method": "run",
+        "runs": [
+          {
             "command": "jq -e .a j",
+            "exit": 1,
+            "version": "jq: jq-1.7",
+            "platform": "Ubuntu 24.04.5 LTS x64"
+          },
+          {
+            "command": "jq -e .a m.json",
             "exit": 1,
             "version": "jq: jq-1.7",
             "platform": "Ubuntu 24.04.5 LTS x64"

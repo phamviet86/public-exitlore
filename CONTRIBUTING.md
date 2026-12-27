@@ -37,4 +37,14 @@ in one commit. The test "the Python port gives the same results" compares them.
 When a command is not clear, add a candidate or return `unknown`. Never remove a
 candidate to get a nicer result, unless you can show that it cannot set the code.
 
+## Ideas
+
+These forms are safe in many cases but give `unknown` today. Each needs proof that it
+cannot fail with the code of another program, in both classifiers:
+
+- assignments to upper-case variables that are not special
+- comments before a command, and line continuations
+- more programs that produce output before a pipe
+- `[ -z "${X:-}" ]`
+
 To try other random commands, set a seed: `EXITLORE_SEED=42 node --test tests/shell.test.js`.

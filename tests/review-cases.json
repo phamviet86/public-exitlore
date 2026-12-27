@@ -194,6 +194,85 @@
    "command": "grep root /etc/passwd {UID}>/dev/null",
    "needs": [],
    "setup": ""
+  },
+  {
+   "command": "bin/test unit",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "./bin/test",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "timeout 5 bin/test unit",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "command bin/test",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "x=$(bin/test unit)",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "bin/grep x f",
+   "needs": [],
+   "setup": "mkdir -p bin && printf '#!/bin/sh\\necho failed >&2\\nexit 1\\n' > bin/test && chmod +x bin/test && cp bin/test bin/grep"
+  },
+  {
+   "command": "jq -e .a m.json",
+   "needs": [
+    "jq"
+   ],
+   "setup": "printf '1\\n{\"a\":null}\\n' > m.json"
+  },
+  {
+   "command": "git grep --cached foo",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && echo x > f && git add f && rm -r .git/objects/?? && rm f"
+  },
+  {
+   "command": "grep -m 0 foo missing",
+   "needs": [],
+   "setup": "",
+   "silent": true
+  },
+  {
+   "command": "grep -m0 '(' missing",
+   "needs": [],
+   "setup": "",
+   "silent": true
+  },
+  {
+   "command": "rg --max-count=0 foo missing",
+   "needs": [
+    "rg"
+   ],
+   "setup": "",
+   "silent": true
+  },
+  {
+   "command": "rg --max-depth 0 foo .",
+   "needs": [
+    "rg"
+   ],
+   "setup": "mkdir d && echo foo > d/f",
+   "silent": true
+  },
+  {
+   "command": "make -q -k -f mk1 -f missing",
+   "needs": [
+    "make"
+   ],
+   "setup": "printf 'a:\\n\\ttouch a\\n' > mk1"
   }
  ]
 }

@@ -104,7 +104,6 @@
           "-A",
           "-B",
           "-C",
-          "-m",
           "--regexp",
           "--file",
           "--glob",
@@ -114,15 +113,13 @@
           "--after-context",
           "--before-context",
           "--context",
-          "--max-count",
-          "--max-depth",
           "--color",
           "--sort"
         ]
       },
       "class": "answer",
-      "meaning": "No match was found and no error occurred. With --files, no file was listed.",
-      "next": "Report that nothing matched. ripgrep skips ignored and hidden files unless told otherwise.",
+      "meaning": "ripgrep reported no match. With --files, no file was listed.",
+      "next": "Report that nothing matched in the files that were searched. ripgrep skips ignored and hidden files unless told otherwise.",
       "docs": "https://raw.githubusercontent.com/BurntSushi/ripgrep/master/crates/core/flags/doc/template.rg.1",
       "evidence": {
         "method": "run",

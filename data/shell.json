@@ -14,6 +14,17 @@
     ".bin",
     "gnubin"
   ],
+  "system_directories": [
+    "/bin",
+    "/usr/bin",
+    "/usr/local/bin",
+    "/sbin",
+    "/usr/sbin",
+    "/usr/local/sbin",
+    "/opt/homebrew/bin",
+    "/opt/local/bin",
+    "/run/current-system/sw/bin"
+  ],
   "always_zero": [
     "true",
     ":"

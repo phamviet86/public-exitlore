@@ -214,7 +214,34 @@
     "jq"
    ],
    "setup": "echo {} > j",
+   "command": "jq -n -e false",
+   "exit": 1
+  },
+  {
+   "rule": "jq-exit-status-false",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo {} > j",
+   "command": "jq -s -e '.[0].a' j",
+   "exit": 1
+  },
+  {
+   "rule": "jq-exit-status-unsure",
+   "needs": [
+    "jq"
+   ],
+   "setup": "echo {} > j",
    "command": "jq -e .a j",
+   "exit": 1
+  },
+  {
+   "rule": "jq-exit-status-unsure",
+   "needs": [
+    "jq"
+   ],
+   "setup": "printf '1\\n{\"a\":null}\\n' > m.json",
+   "command": "jq -e .a m.json",
    "exit": 1
   },
   {

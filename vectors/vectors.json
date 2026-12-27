@@ -108,7 +108,7 @@
    "options": {},
    "expect": {
     "program": "jq",
-    "class": "answer",
+    "class": "unknown",
     "reason": "rule"
    }
   },
@@ -188,7 +188,7 @@
    "options": {},
    "expect": {
     "program": "git",
-    "class": "answer",
+    "class": "unknown",
     "reason": "rule"
    }
   },
@@ -470,7 +470,7 @@
    "options": {},
    "expect": {
     "program": "jq",
-    "class": "answer",
+    "class": "unknown",
     "reason": "rule"
    }
   },
@@ -491,7 +491,7 @@
    "expect": {
     "program": "jq",
     "class": "unknown",
-    "reason": "no-rule"
+    "reason": "rule"
    }
   },
   {
@@ -2260,7 +2260,7 @@
    "options": {},
    "expect": {
     "program": "jq",
-    "class": "answer",
+    "class": "unknown",
     "reason": "rule"
    }
   },
@@ -2271,7 +2271,7 @@
    "expect": {
     "program": "jq",
     "class": "unknown",
-    "reason": "no-rule"
+    "reason": "rule"
    }
   },
   {
@@ -2281,7 +2281,7 @@
    "expect": {
     "program": "jq",
     "class": "unknown",
-    "reason": "no-rule"
+    "reason": "rule"
    }
   },
   {
@@ -2555,7 +2555,7 @@
    "expect": {
     "program": "git",
     "class": "unknown",
-    "reason": "no-rule"
+    "reason": "rule"
    }
   },
   {
@@ -2565,7 +2565,7 @@
    "expect": {
     "program": "git",
     "class": "unknown",
-    "reason": "no-rule"
+    "reason": "rule"
    }
   },
   {
@@ -3138,6 +3138,306 @@
     "program": null,
     "class": "unknown",
     "reason": "unverified"
+   }
+  },
+  {
+   "command": "bin/test unit",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "./bin/test",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "./bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "timeout 5 bin/test unit",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "command bin/test",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "x=$(bin/test unit)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "bin/grep x f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/grep",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "jq -e .a m.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git grep --cached foo",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep -m 0 foo missing",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "grep -m0 '(' missing",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "rg --max-count=0 foo missing",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "rg --max-depth 0 foo .",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "make -q -k -f mk1 -f missing",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "make",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "/home/me/app/bin/test",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "/home/me/app/bin/test",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "/home/me/app/bin/grep x f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "/home/me/app/bin/grep",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "! bin/grep x f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/grep",
+    "class": "unknown",
+    "reason": "negated"
+   }
+  },
+  {
+   "command": "bin/env grep x f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/env",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "bin/sh -c \"grep x f\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "bin/sh",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "/usr/local/bin/rg x f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "/bin/[ -f a ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "dynamic-command"
+   }
+  },
+  {
+   "command": "/usr/bin/test -f a",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "test",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "./node_modules/.bin/eslint src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "eslint",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "venv/bin/pytest",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pytest",
+    "class": "finding",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -n -e false",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -s -e '.[0].a' f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -es . f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq --exit-status -s . f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep -A 3 zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git grep -L zz",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "bin/test unit; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
    }
   }
  ]

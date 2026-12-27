@@ -135,8 +135,13 @@ function programResult(name, args, exit, ctx) {
 
 function programName(text) {
   if (!text.includes('/')) return text;
-  const parts = text.split('/');
-  return data.shell.program_directories.includes(parts[parts.length - 2]) ? parts[parts.length - 1] : text;
+  const at = text.lastIndexOf('/');
+  const folder = text.slice(0, at);
+  const name = text.slice(at + 1);
+  if (data.shell.system_directories.includes(folder)) return name;
+  // "bin/test" is often a script of the project, so it never gives an answer.
+  const tool = data.shell.program_directories.includes(folder.split('/').pop()) ? data.toolByName.get(name) : null;
+  return tool && tool.rules.every((rule) => rule.class !== 'answer') ? name : text;
 }
 
 const isAssignment = (text) => /^[A-Za-z_][A-Za-z0-9_]*=/.test(text);

@@ -28,18 +28,18 @@ exitlore never runs the command. It only reads the text.
 
 | Path | Content |
 | --- | --- |
-| `data/tools/` | One JSON file per tool: 30 files with 112 rules |
+| `data/tools/` | One JSON file per tool: 30 files with 113 rules |
 | `data/wrappers.json` | Programs that run another program, such as `env`, `sudo` and `timeout` |
 | `data/shell.json` | Codes that belong to the shell: 126, 127 and 128+n |
 | `data/verified.json` | Programs, wrappers and variables that a command may contain when its code is called an answer |
 | `schema/` | JSON Schema for the data and the vectors |
-| `vectors/` | 311 test cases for any implementation, and a never-harmless list |
+| `vectors/` | 341 test cases for any implementation, and a never-harmless list |
 | `src/`, `bin/` | Classifier and command line in JavaScript (Node.js 22, no dependencies) |
 | `python/exitlore/` | The same classifier in Python 3.10 or later (standard library) |
 | `examples/claude-code/` | Hook that adds one line of context to a failed command |
 | `skills/exitlore/` | Skill for agents without a hook |
 
-Of the 112 tool rules, 96 were confirmed by running the tool. The other 16 come
+Of the 113 tool rules, 97 were confirmed by running the tool. The other 16 come
 from the documentation only. Each rule says which in its `evidence` field, with
 the command, version and platform.
 
@@ -58,7 +58,7 @@ npm link   # optional: puts "exitlore" on your PATH
 
 | Class | Meaning | Example |
 | --- | --- | --- |
-| `answer` | A normal negative result | `grep` 1, `diff` 1, `jq -e` 1 |
+| `answer` | A normal negative result | `grep` 1, `diff` 1, `test` 1 |
 | `finding` | The tool worked and reports problems that must stay visible | `pytest` 1, `eslint` 1 |
 | `error` | The command did not do its job | `grep` 2, `curl` 7, 127, 137 |
 | `unknown` | Not known, or the command does not settle it. This is the default | `cd x && grep y f` 1 |
@@ -133,8 +133,11 @@ exitlore parses the command and lists every part that could have set the code:
 - `env`, `sudo`, `nice`, `nohup`, `stdbuf`, `time`, `timeout`, `command`, `exec`,
   `busybox` and `python -m` are looked through to find the program. Their own codes count too: `sudo`
   uses 1 when it fails itself, so `sudo grep x f` with exit 1 is `unknown`.
-- A path counts as the known program only when its folder is `bin`, `sbin`, `.bin`
-  or `gnubin`.
+- For an `answer`, a program must be a bare name or an absolute path in a system folder
+  such as `/usr/bin` or `/usr/local/bin` (`system_directories` in `data/shell.json`).
+  `bin/test` is often a script of the project, so it is never read as `test`. Tools
+  without an `answer` rule, such as `eslint`, also count in any `bin`, `sbin`, `.bin` or
+  `gnubin` folder.
 - A redirection to or from a file can fail with 1 before the command starts, so
   `grep x f > out` with exit 1 is `unknown`. `/dev/null` and `2>&1` are fine.
 
@@ -159,8 +162,13 @@ fail with 1 and that both classifiers called an `answer`: among them
 `pgrep -F /dev/null` and `command set -e; cd absent; grep x f`. The cause was the
 approach: it listed what can go wrong, and the list was incomplete. The allowlist
 replaces it. The commands are now vectors, and `tests/review.test.js` runs them in
-real bash. This does not prove that no other case exists. Please report one if you
-find it.
+real bash. A second independent check then found five more, in tool rules and in how program paths
+were read. They are fixed too, so more may exist. Please report one
+if you find it.
+
+The price is coverage. On a reviewer's list of 180 everyday commands, the allowlist
+turned about 30% of the answers into `unknown` (from 123 to 86, counted before the
+last five fixes).
 
 ## Limits
 
@@ -174,6 +182,8 @@ find it.
   `$(...)` in an argument. Always read standard error as well.
 - `x=$(grep y f)` is read as the result of `grep`. If the shell started with a
   read-only `x`, the assignment itself fails with 1, and exitlore does not notice.
+- Errors of earlier steps joined with `;` or a newline are not seen. In
+  `cd absent; grep x f`, the result is about `grep`, although `cd` failed.
 - The allowlist protects only the class `answer`. A `finding` or an `error` can still
   name the wrong program, for example after `command set -e`.
 - `answer` relies on the GNU versions of `env`, `nice`, `nohup`, `stdbuf` and

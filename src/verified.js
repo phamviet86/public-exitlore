@@ -200,7 +200,7 @@ class Reader {
         continue;
       }
       if (SHELLS.includes(name)) return this.shellCommand(name, args);
-      if (name === 'test' || name === '[' || text === '[[') return this.condition(text, args);
+      if (name === 'test' || name === '[' || text === '[[') return this.condition(name, args);
       if (verified.external_tools.includes(name) || verified.external_programs.includes(name) || text.includes('/')) return;
       if (verified.plain_builtins.includes(text) && !wrapped) return;
       if (text === 'type' && !wrapped && !args.some((w) => w.text.startsWith('-'))) return; // zsh: a bad option gives 1
@@ -233,7 +233,7 @@ class Reader {
   condition(name, all) {
     const double = name === '[[';
     let args = all;
-    if (name !== 'test' && !name.endsWith('/test')) {
+    if (name !== 'test') {
       if (args.at(-1)?.text !== (double ? ']]' : ']')) refuse('a condition that exitlore has not verified');
       args = args.slice(0, -1);
     }

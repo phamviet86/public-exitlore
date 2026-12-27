@@ -5,12 +5,30 @@
     "pgrep"
   ],
   "summary": "Find processes by name.",
+  "value_flags": [
+    "-d"
+  ],
   "rules": [
     {
       "id": "pgrep-none",
       "exit": [
         1
       ],
+      "when": {
+        "literal": true,
+        "only_flags": [
+          "-f",
+          "-x",
+          "-l",
+          "-a",
+          "-n",
+          "-o",
+          "-c",
+          "-i",
+          "-d"
+        ],
+        "operands": 1
+      },
       "class": "answer",
       "meaning": "No process matched.",
       "next": "The process is not running, or the pattern does not fit its name.",

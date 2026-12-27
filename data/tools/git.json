@@ -15,51 +15,25 @@
     "--config-env"
   ],
   "subcommand_value_flags": {
-    "diff": [
-      "-S",
-      "-G",
-      "-O",
-      "-U",
-      "-l",
-      "-M",
-      "-C",
-      "-B"
-    ],
-    "diff-index": [
-      "-S",
-      "-G",
-      "-O",
-      "-U",
-      "-l",
-      "-M",
-      "-C",
-      "-B"
-    ],
-    "diff-files": [
-      "-S",
-      "-G",
-      "-O",
-      "-U",
-      "-l",
-      "-M",
-      "-C",
-      "-B"
-    ],
-    "diff-tree": [
-      "-S",
-      "-G",
-      "-O",
-      "-U",
-      "-l",
-      "-M",
-      "-C",
-      "-B"
-    ],
     "config": [
       "--type",
       "--default"
+    ],
+    "grep": [
+      "-e",
+      "-A",
+      "-B",
+      "-C",
+      "-m",
+      "--max-depth"
     ]
   },
+  "only_global_flags": [
+    "-C",
+    "--git-dir",
+    "--work-tree",
+    "--no-pager"
+  ],
   "rules": [
     {
       "id": "git-diff-check",
@@ -139,15 +113,38 @@
       ],
       "when": {
         "subcommand": [
-          "diff",
-          "diff-index",
-          "diff-files",
-          "diff-tree"
+          "diff"
         ],
         "any_flag": [
           "--quiet",
           "--exit-code"
-        ]
+        ],
+        "only_flags": [
+          "--quiet",
+          "--exit-code",
+          "--cached",
+          "--staged",
+          "--name-only",
+          "--name-status",
+          "--stat",
+          "--shortstat",
+          "--numstat",
+          "--no-color",
+          "--color",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--ignore-submodules",
+          "--ignore-all-space",
+          "--ignore-space-change",
+          "--ignore-blank-lines",
+          "-w",
+          "-b",
+          "-r",
+          "-p",
+          "-s"
+        ],
+        "literal": true,
+        "max_operands": 1
       },
       "class": "answer",
       "meaning": "There are differences.",
@@ -173,7 +170,58 @@
             "exit": 1,
             "version": "git: git version 2.43.0",
             "platform": "Ubuntu 24.04.5 LTS x64"
-          },
+          }
+        ]
+      }
+    },
+    {
+      "id": "git-diff-plumbing-differ",
+      "exit": [
+        1
+      ],
+      "when": {
+        "subcommand": [
+          "diff-index",
+          "diff-files",
+          "diff-tree"
+        ],
+        "any_flag": [
+          "--quiet",
+          "--exit-code"
+        ],
+        "only_flags": [
+          "--quiet",
+          "--exit-code",
+          "--cached",
+          "--staged",
+          "--name-only",
+          "--name-status",
+          "--stat",
+          "--shortstat",
+          "--numstat",
+          "--no-color",
+          "--color",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--ignore-submodules",
+          "--ignore-all-space",
+          "--ignore-space-change",
+          "--ignore-blank-lines",
+          "-w",
+          "-b",
+          "-r",
+          "-p",
+          "-s"
+        ],
+        "literal": true
+      },
+      "class": "answer",
+      "meaning": "There are differences.",
+      "next": "Run the command without --quiet to see them.",
+      "docs": "https://git-scm.com/docs/git-diff",
+      "evidence": {
+        "method": "run",
+        "runs": [
           {
             "command": "git diff-index --quiet HEAD",
             "exit": 1,
@@ -197,6 +245,52 @@
       "when": {
         "subcommand": [
           "grep"
+        ],
+        "literal": true,
+        "only_flags": [
+          "-n",
+          "-i",
+          "-l",
+          "-w",
+          "-c",
+          "-q",
+          "-E",
+          "-F",
+          "-P",
+          "-G",
+          "-v",
+          "-h",
+          "-H",
+          "-I",
+          "-L",
+          "-a",
+          "-o",
+          "-W",
+          "-e",
+          "-A",
+          "-B",
+          "-C",
+          "--cached",
+          "--untracked",
+          "--name-only",
+          "--files-with-matches",
+          "--line-number",
+          "--ignore-case",
+          "--word-regexp",
+          "--count",
+          "--quiet",
+          "--extended-regexp",
+          "--fixed-strings",
+          "--perl-regexp",
+          "--invert-match",
+          "--all-match",
+          "--and",
+          "--or",
+          "--not",
+          "--heading",
+          "--break",
+          "--no-color",
+          "--max-depth"
         ]
       },
       "class": "answer",
@@ -226,7 +320,12 @@
         ],
         "any_flag": [
           "--is-ancestor"
-        ]
+        ],
+        "literal": true,
+        "only_flags": [
+          "--is-ancestor"
+        ],
+        "operands": 2
       },
       "class": "answer",
       "meaning": "The first commit is not an ancestor of the second.",
@@ -255,7 +354,12 @@
         ],
         "any_flag": [
           "--exists"
-        ]
+        ],
+        "literal": true,
+        "only_flags": [
+          "--exists"
+        ],
+        "operands": 1
       },
       "class": "answer",
       "meaning": "With --exists: the reference does not exist.",
@@ -302,6 +406,18 @@
       "when": {
         "subcommand": [
           "show-ref"
+        ],
+        "literal": true,
+        "only_flags": [
+          "--verify",
+          "--quiet",
+          "-q",
+          "--heads",
+          "--tags",
+          "--branches",
+          "-s",
+          "--hash",
+          "-d"
         ]
       },
       "class": "answer",
@@ -334,6 +450,16 @@
       "when": {
         "subcommand": [
           "check-ignore"
+        ],
+        "literal": true,
+        "only_flags": [
+          "-q",
+          "--quiet",
+          "-v",
+          "--verbose",
+          "-n",
+          "--non-matching",
+          "--no-index"
         ]
       },
       "class": "answer",
@@ -365,12 +491,16 @@
           "--get",
           "--get-all"
         ],
-        "no_flag": [
-          "--file",
-          "-f",
-          "--blob"
+        "operand_pattern": "^[A-Za-z][A-Za-z0-9-]*\\.([A-Za-z0-9_./:@*-]+\\.)?[A-Za-z][A-Za-z0-9-]*$",
+        "literal": true,
+        "only_flags": [
+          "--get",
+          "--get-all",
+          "--local",
+          "--global",
+          "--system"
         ],
-        "operand_pattern": "^[A-Za-z][A-Za-z0-9-]*\\.(.*\\.)?[A-Za-z][A-Za-z0-9-]*$"
+        "operands": 1
       },
       "class": "answer",
       "meaning": "The key is not set.",
@@ -399,6 +529,15 @@
         ],
         "any_flag": [
           "--error-unmatch"
+        ],
+        "literal": true,
+        "only_flags": [
+          "--error-unmatch",
+          "--cached",
+          "-c",
+          "-z",
+          "-s",
+          "--stage"
         ]
       },
       "class": "answer",
@@ -428,6 +567,18 @@
         ],
         "any_flag": [
           "--exit-code"
+        ],
+        "literal": true,
+        "only_flags": [
+          "--exit-code",
+          "--heads",
+          "--tags",
+          "--refs",
+          "--branches",
+          "-q",
+          "--quiet",
+          "-t",
+          "-b"
         ]
       },
       "class": "answer",
@@ -458,7 +609,18 @@
         "any_flag": [
           "--quiet",
           "-q"
-        ]
+        ],
+        "literal": true,
+        "only_flags": [
+          "--verify",
+          "--quiet",
+          "-q",
+          "--short"
+        ],
+        "every_flag": [
+          "--verify"
+        ],
+        "operands": 1
       },
       "class": "answer",
       "meaning": "With --verify --quiet: the name is not a valid object.",
@@ -488,10 +650,18 @@
         "any_flag": [
           "--quiet",
           "-q"
-        ]
+        ],
+        "literal": true,
+        "only_flags": [
+          "--quiet",
+          "-q",
+          "--short"
+        ],
+        "operands": 1,
+        "operand_pattern": "^HEAD$"
       },
       "class": "answer",
-      "meaning": "With --quiet: the name is not a symbolic reference, for example a detached HEAD.",
+      "meaning": "With --quiet: HEAD is not a symbolic reference, so it is detached.",
       "next": "Use this as the answer.",
       "docs": "https://git-scm.com/docs/git-symbolic-ref",
       "evidence": {

@@ -224,7 +224,8 @@
    ],
    "setup": "",
    "command": "jq -e .a /dev/null",
-   "exit": 4
+   "exit": 4,
+   "version": "jq-(?!1\\.[0-6]\\b)"
   },
   {
    "rule": "jq-usage",
@@ -1014,7 +1015,7 @@
    "exit": 1
   },
   {
-   "rule": "git-diff-differ",
+   "rule": "git-diff-plumbing-differ",
    "needs": [
     "git"
    ],
@@ -1023,7 +1024,7 @@
    "exit": 1
   },
   {
-   "rule": "git-diff-differ",
+   "rule": "git-diff-plumbing-differ",
    "needs": [
     "git"
    ],

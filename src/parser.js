@@ -207,6 +207,13 @@ class Parser {
   }
 
   dollar(word, quoted) {
+    this.depth++;
+    if (this.depth > MAX_DEPTH) this.fail('nested too deeply');
+    this.expansion(word, quoted);
+    this.depth--;
+  }
+
+  expansion(word, quoted) {
     const next = this.at(1);
     const scratch = newWord();
     if (this.has('$((')) {

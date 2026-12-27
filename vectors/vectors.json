@@ -178,8 +178,8 @@
    "options": {},
    "expect": {
     "program": "git",
-    "class": "answer",
-    "reason": "rule"
+    "class": "unknown",
+    "reason": "no-rule"
    }
   },
   {
@@ -460,7 +460,7 @@
    "options": {},
    "expect": {
     "program": "jq",
-    "class": "answer",
+    "class": "unknown",
     "reason": "rule"
    }
   },
@@ -1389,9 +1389,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1399,9 +1399,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1449,9 +1449,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1479,9 +1479,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1509,9 +1509,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
    }
   },
   {
@@ -1539,9 +1539,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1549,9 +1549,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1559,9 +1559,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1569,9 +1569,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1579,9 +1579,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1589,9 +1589,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1659,9 +1659,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -1679,9 +1679,9 @@
    "exit": 1,
    "options": {},
    "expect": {
-    "program": "grep",
-    "class": "answer",
-    "reason": "rule"
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   },
   {
@@ -2316,6 +2316,806 @@
     "program": null,
     "class": "unknown",
     "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "git diff --quiet absent /dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git diff --quiet -M --no-index absent /dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff --quiet -- absent /dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "grep root /etc/passwd 9>&- <&9",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep root /etc/passwd 0<&- </dev/stdin",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "( grep root /etc/passwd ) 9>&- <&9",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "builtin grep x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "builtin",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "builtin diff a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "builtin",
+    "class": "unknown",
+    "reason": "unknown-program"
+   }
+  },
+  {
+   "command": "command set -e; cd absent; grep root /etc/passwd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "builtin set -o pipefail; cd absent | grep root /etc/passwd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "command -p eval 'cd absent || exit 1'; grep root /etc/passwd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "env SHELLOPTS=errexit bash -c 'cd absent; grep root /etc/passwd'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "! grep ${!missing}",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep ${!missing}",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep ${1:=x}",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "x=$(grep root /etc/passwd)${v:-$(cd absent)}",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "readonly x; x=$(grep root /etc/passwd)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "UID=$(grep root /etc/passwd)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "a[1/0]=$(grep root /etc/passwd)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "cat <<EOF; grep root /etc/passwd\nE\\\nOF\ncd absent || exit 1\nEOF",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "pgrep -F /dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pgrep",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "pgrep -F/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pgrep",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "pgrep --pidfile=/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "pgrep",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git grep -O'cat absent' x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git grep --open-files-in-pager=false x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "test -v 'a[1/0]'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "[ -v 'a[1/0]' ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "[[ -- == -- && 1/0 -eq 3 ]]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "shopt -s expand_aliases; alias bad='cd absent || exit 1'\nbad; grep root /etc/passwd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep(){ cd absent; }; export -f grep; bash -c 'grep x'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "case x in $((1/0))) grep root /etc/passwd;; esac",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "git config --get 'test.key\n'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "for UID in 1; do grep root /etc/passwd; done",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "printf -v 'a[1/0]' x; grep root /etc/passwd",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep root /etc/passwd {UID}>/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "jq -e .a f.json",
+   "exit": 5,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "error",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git constructor",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git __proto__",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git config --get key.a ^no$",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git config --get user.email '^no$'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git rev-parse --quiet nope",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "git rev-parse --verify --quiet a b",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "timeout --preserve-status 2 sh -c 'exit 124'",
+   "exit": 124,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "timeout 2 sh -c 'exit 124'",
+   "exit": 124,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "timeout 2 make",
+   "exit": 124,
+   "options": {},
+   "expect": {
+    "program": "timeout",
+    "class": "error",
+    "reason": "wrapper"
+   }
+  },
+  {
+   "command": "env sh -c 'exit 125'",
+   "exit": 125,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "nice sh -c 'exit 125'",
+   "exit": 125,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "git diff --quiet HEAD",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git diff-index --quiet HEAD -- src",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "rg --pcre2-version",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "grep -q x f && echo yes",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "grep zz f 9>/dev/null",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep \"foo$\" f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep -- \"$x\" f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "rg \"$x\" f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "rg",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "[ \"$a\" = b ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ $a = b ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "[ ! -f \"$x\" ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[[ $a = b ]]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[[ $a -eq 1 ]]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[[",
+    "class": "unknown",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ 1 -eq 2 ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "[ -f a ] && [ -f b ]",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "[",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "git config --get user.email extra",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "ls | grep zz",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz \"$x\"",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep zz f",
+   "exit": 1,
+   "options": {
+    "shell": "fish"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep zz f &>/dev/null",
+   "exit": 1,
+   "options": {
+    "shell": "sh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "while read -r l; do grep zz \"$l\"; done",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "PATH=/x grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep zz f; exit",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "exit",
+    "class": "unknown",
+    "reason": "explicit-exit"
+   }
+  },
+  {
+   "command": "bash -euo pipefail -c 'grep zz f'",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "grep zz $(ls)",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "grep zz \"${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-${x:-}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "parse-error"
+   }
+  },
+  {
+   "command": "export A=1; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "./build.sh; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "mystery; grep zz f",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "sudo git ls-remote --exit-code . x",
+   "exit": 2,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "git symbolic-ref -q refs/heads/x",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "git",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "x=\"$(grep zz f)\"",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
    }
   }
  ]

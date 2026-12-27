@@ -1,0 +1,199 @@
+{
+ "description": "Commands that fail with exit code 1 and a message on standard error in bash. An earlier version of exitlore called them an answer. \"silent\" marks a failure without a message.",
+ "cases": [
+  {
+   "command": "git diff --quiet absent /dev/null",
+   "needs": [
+    "git"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "git diff --quiet -M --no-index absent /dev/null",
+   "needs": [
+    "git"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "git diff --quiet -- absent /dev/null",
+   "needs": [
+    "git"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "grep root /etc/passwd 9>&- <&9",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "grep root /etc/passwd 0<&- </dev/stdin",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "( grep root /etc/passwd ) 9>&- <&9",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "builtin grep x",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "builtin diff a b",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "command set -e; cd absent; grep root /etc/passwd",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "builtin set -o pipefail; cd absent | grep root /etc/passwd",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "command -p eval 'cd absent || exit 1'; grep root /etc/passwd",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "env SHELLOPTS=errexit bash -c 'cd absent; grep root /etc/passwd'",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "! grep ${!missing}",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "grep ${!missing}",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "grep ${1:=x}",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "x=$(grep root /etc/passwd)${v:-$(cd absent)}",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "readonly x; x=$(grep root /etc/passwd)",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "UID=$(grep root /etc/passwd)",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "a[1/0]=$(grep root /etc/passwd)",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "cat <<EOF; grep root /etc/passwd\nE\\\nOF\ncd absent || exit 1\nEOF",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "pgrep -F /dev/null",
+   "needs": [
+    "pgrep"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "pgrep -F/dev/null",
+   "needs": [
+    "pgrep"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "pgrep --pidfile=/dev/null",
+   "needs": [
+    "pgrep"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "git grep -O'cat absent' x",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && echo x > f && git add f"
+  },
+  {
+   "command": "git grep --open-files-in-pager=false x",
+   "needs": [
+    "git"
+   ],
+   "setup": "git init -q . && echo x > f && git add f",
+   "silent": true
+  },
+  {
+   "command": "test -v 'a[1/0]'",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "[ -v 'a[1/0]' ]",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "[[ -- == -- && 1/0 -eq 3 ]]",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "shopt -s expand_aliases; alias bad='cd absent || exit 1'\nbad; grep root /etc/passwd",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "grep(){ cd absent; }; export -f grep; bash -c 'grep x'",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "case x in $((1/0))) grep root /etc/passwd;; esac",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "git config --get 'test.key\n'",
+   "needs": [
+    "git"
+   ],
+   "setup": ""
+  },
+  {
+   "command": "for UID in 1; do grep root /etc/passwd; done",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "printf -v 'a[1/0]' x; grep root /etc/passwd",
+   "needs": [],
+   "setup": ""
+  },
+  {
+   "command": "grep root /etc/passwd {UID}>/dev/null",
+   "needs": [],
+   "setup": ""
+  }
+ ]
+}

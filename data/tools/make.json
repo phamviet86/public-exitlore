@@ -26,6 +26,22 @@
         "any_flag": [
           "-q",
           "--question"
+        ],
+        "literal": true,
+        "only_flags": [
+          "-q",
+          "--question",
+          "-s",
+          "--silent",
+          "--quiet",
+          "-C",
+          "--directory",
+          "-f",
+          "--file",
+          "-k",
+          "-B",
+          "-w",
+          "--no-print-directory"
         ]
       },
       "class": "answer",

@@ -28,7 +28,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "env itself failed, so the command did not run.",
+          "meaning": "env itself failed, so the command did not run. A program that itself ends with 125 looks the same.",
           "next": "Read the error message and correct the arguments or files.",
           "docs": "https://man7.org/linux/man-pages/man1/env.1.html",
           "evidence": {
@@ -124,7 +124,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "The time limit was reached and the command was stopped.",
+          "meaning": "The time limit was reached and the command was stopped. A program that itself ends with 124 looks the same.",
           "next": "Raise the limit or make the command faster. The work may be half done.",
           "docs": "https://man7.org/linux/man-pages/man1/timeout.1.html",
           "evidence": {
@@ -146,7 +146,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "timeout itself failed, so the command did not run.",
+          "meaning": "timeout itself failed, so the command did not run. A program that itself ends with 125 looks the same.",
           "next": "Read the error message and correct the arguments or files.",
           "docs": "https://man7.org/linux/man-pages/man1/timeout.1.html",
           "evidence": {
@@ -182,7 +182,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "nice itself failed, so the command did not run.",
+          "meaning": "nice itself failed, so the command did not run. A program that itself ends with 125 looks the same.",
           "next": "Read the error message and correct the arguments or files.",
           "docs": "https://man7.org/linux/man-pages/man1/nice.1.html",
           "evidence": {
@@ -214,7 +214,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "nohup itself failed, so the command did not run.",
+          "meaning": "nohup itself failed, so the command did not run. A program that itself ends with 125 looks the same.",
           "next": "Read the error message and correct the arguments or files.",
           "docs": "https://man7.org/linux/man-pages/man1/nohup.1.html",
           "evidence": {
@@ -253,7 +253,7 @@
           ],
           "class": "error",
           "reserved": true,
-          "meaning": "stdbuf itself failed, so the command did not run.",
+          "meaning": "stdbuf itself failed, so the command did not run. A program that itself ends with 125 looks the same.",
           "next": "Read the error message and correct the arguments or files.",
           "docs": "https://man7.org/linux/man-pages/man1/stdbuf.1.html",
           "evidence": {
@@ -303,17 +303,6 @@
         "-v",
         "-V"
       ],
-      "rules": []
-    },
-    {
-      "commands": [
-        "builtin",
-        "noglob",
-        "nocorrect"
-      ],
-      "docs": "https://man7.org/linux/man-pages/man1/bash.1.html",
-      "flags": [],
-      "value_flags": [],
       "rules": []
     },
     {

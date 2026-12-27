@@ -17,6 +17,8 @@ def main():
         explain.add_argument(f"--{name}", action="store_true")
     explain.add_argument("command", help="the whole command as one quoted string")
     args = parser.parse_args()
+    if not 0 <= args.code <= 255:
+        parser.error("--exit needs a number from 0 to 255")
     result = classify(args.command, args.code, args.shell, args.pipefail, args.errexit, args.nounset)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))

@@ -12,6 +12,13 @@
       "exit": [
         1
       ],
+      "when": {
+        "literal": true,
+        "only_flags": [
+          "-v"
+        ],
+        "operands": 1
+      },
       "class": "answer",
       "meaning": "The name was not found.",
       "next": "The program is not installed or not in PATH.",

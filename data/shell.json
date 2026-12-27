@@ -16,8 +16,12 @@
   ],
   "always_zero": [
     "true",
-    ":",
-    "echo"
+    ":"
+  ],
+  "output_only": [
+    "echo",
+    "printf",
+    "pwd"
   ],
   "explicit_exit": [
     "exit",

@@ -22,7 +22,7 @@ description: Explains what a non-zero exit code means before you retry or invest
    | `answer` | Take the code as the result of the question. Do not retry the same command. |
    | `finding` | The tool worked and found problems. Read them and report them. Never drop them. |
    | `error` | The command did not do its job. Read the output and fix the cause in `next`. |
-   | `unknown` | Treat it as a possible error. Read the output. With `ambiguous`, look at `candidates` or run the steps separately. |
+   | `unknown` | Treat it as a possible error. Read the output. This is common for compound commands. With `ambiguous` or `unverified`, look at `candidates` or run the steps separately. |
 
 3. When a message on standard error contradicts the class, believe the message.
 
@@ -31,7 +31,7 @@ is missing. Say so when the task depends on it.
 
 ## Without the tool
 
-- 1 is an ordinary answer for `grep`, `rg`, `diff`, `cmp`, `test`, `pgrep`,
+- 1 is usually an ordinary answer for `grep`, `rg`, `diff`, `cmp`, `test`, `pgrep`,
   `git diff --quiet`, `git grep` and `jq -e`. 2 is an error for the first five.
 - In `a && b`, the code may come from `a`. In `a | b` it comes from `b`, unless
   `pipefail` is set.

@@ -11,6 +11,8 @@ A few verified rules are worth more than many guessed ones.
 3. Choose the class with care:
    - Use `answer` only when the code cannot also mean an error in this use. If the
      tool uses the same code for both, use `unknown` and say so in `meaning`.
+   - List the flags you checked in `only_flags`. Add `literal` unless no argument can turn
+     an error into this code. Limit `operands` when more of them change the meaning.
    - Use `finding` when the tool worked and reports problems.
    - Leave a code out when you do not know it. The result is then `unknown`.
 4. Set `"evidence": { "method": "documentation" }`.

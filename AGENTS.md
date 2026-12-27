@@ -15,6 +15,7 @@ and no dependencies. Needs Node.js 22 and Python 3.10 or later.
 
 - `data/tools/*.json`, `data/wrappers.json`, `data/shell.json`: all knowledge about programs
 - `src/parser.js` and `python/exitlore/parser.py`: shell parser, kept equal
+- `src/verified.js` and `python/exitlore/verified.py`: the allowlist check before `answer`, kept equal
 - `src/exitlore.js` and `python/exitlore/classify.py`: classifier, kept equal
 - `tests/truth-cases.json`: commands that prove the rules
 - `vectors/`: expected results for any implementation
@@ -22,6 +23,7 @@ and no dependencies. Needs Node.js 22 and Python 3.10 or later.
 ## Rules
 
 - Change both classifiers together, including message texts.
+- When in doubt, do not extend the allowlist. A missing construct gives `unknown`, which is safe.
 - Do not write tool names into the classifiers. Put them in `data/`.
 - Never call a code `answer` when it can also mean an error in the same use.
 - Do not edit `evidence.runs` or `BENCHMARK.md` by hand.

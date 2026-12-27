@@ -28,17 +28,18 @@ exitlore never runs the command. It only reads the text.
 
 | Path | Content |
 | --- | --- |
-| `data/tools/` | One JSON file per tool: 30 files with 111 rules |
+| `data/tools/` | One JSON file per tool: 30 files with 112 rules |
 | `data/wrappers.json` | Programs that run another program, such as `env`, `sudo` and `timeout` |
 | `data/shell.json` | Codes that belong to the shell: 126, 127 and 128+n |
+| `data/verified.json` | Programs, wrappers and variables that a command may contain when its code is called an answer |
 | `schema/` | JSON Schema for the data and the vectors |
-| `vectors/` | 230 test cases for any implementation, and a never-harmless list |
+| `vectors/` | 309 test cases for any implementation, and a never-harmless list |
 | `src/`, `bin/` | Classifier and command line in JavaScript (Node.js 22, no dependencies) |
 | `python/exitlore/` | The same classifier in Python 3.10 or later (standard library) |
 | `examples/claude-code/` | Hook that adds one line of context to a failed command |
 | `skills/exitlore/` | Skill for agents without a hook |
 
-Of the 111 tool rules, 95 were confirmed by running the tool. The other 16 come
+Of the 112 tool rules, 96 were confirmed by running the tool. The other 16 come
 from the documentation only. Each rule says which in its `evidence` field, with
 the command, version and platform.
 
@@ -86,9 +87,12 @@ from exitlore import classify
 classify("ls | grep zzz", 1, pipefail=True)["class"]  # 'unknown'
 ```
 
+`answer` is given only for bash, dash, sh and zsh.
+
 The options are `shell` (default `bash`), `pipefail`, `errexit` and `nounset`.
 Give the real shell when you know it, because shells differ. Neither function
-throws an exception. A command that cannot be parsed gives `unknown`.
+throws an exception. A command that cannot be parsed, or is longer than 64 KiB, gives
+`unknown`.
 
 ### Command line
 
@@ -107,9 +111,10 @@ exitlore list [--json]
 | `negated` | The command after `!` succeeded |
 | `agreement` | Several commands could have set the code, and all have the same class |
 | `ambiguous` | Several commands could have set the code, and they differ |
+| `unverified` | The code would be an `answer`, but the command contains something that is not on the allowlist |
 | `no-rule`, `unknown-program` | The data does not cover this use, or this program |
 | `redirection`, `expansion` | In `candidates`: the shell may have failed before the command ran |
-| `parse-error`, `dynamic-command`, `function`, `script`, `background`, `explicit-exit`, `shell-state`, `wrapper-options`, `no-command`, `no-candidate`, `invalid-input` | Why nothing could be decided |
+| `parse-error`, `dynamic-command`, `function`, `script`, `background`, `explicit-exit`, `shell-state`, `wrapper-options`, `no-command`, `no-candidate`, `invalid-input`, `too-long` | Why nothing could be decided |
 
 ## Use only the data
 
@@ -126,7 +131,7 @@ exitlore parses the command and lists every part that could have set the code:
   is on or `a` can end the shell. `a && b` gives both. `a || b` gives `b`.
 - `if`, `for`, `while`, `case`, `( )`, `{ }`, `!`, `x=$(…)` and `bash -c '…'` are followed.
 - `env`, `sudo`, `nice`, `nohup`, `stdbuf`, `time`, `timeout`, `command`, `exec`,
-  `busybox` and `python -m` are looked through. Their own codes count too: `sudo`
+  `busybox` and `python -m` are looked through to find the program. Their own codes count too: `sudo`
   uses 1 when it fails itself, so `sudo grep x f` with exit 1 is `unknown`.
 - A path counts as the known program only when its folder is `bin`, `sbin`, `.bin`
   or `gnubin`.
@@ -134,6 +139,28 @@ exitlore parses the command and lists every part that could have set the code:
   `grep x f > out` with exit 1 is `unknown`. `/dev/null` and `2>&1` are fine.
 
 If all of these parts have the same class, that is the result. If not, it is `unknown`.
+
+An `answer` must pass one more check. A second, small reader goes through the whole
+command text and accepts only what is on an allowlist: known programs, a few built-in
+commands, plain parameters such as `"$file"`, simple conditions, `x=$(…)` with a
+lower-case name, and redirections to `/dev/null`, `2>&1` and `1>&2`. Each rule for an
+answer also lists the flags that were checked. Anything else gives `unknown`, for
+example here-documents, `case`, `eval`, `export`, `&`, comments, `$(…)` inside an
+argument, or an unlisted program before the last one. Many commands that are in fact
+harmless are therefore `unknown`, also `grep -q x f && echo yes`, because `echo` can
+fail when its output cannot be written.
+
+### What an independent review found
+
+The first version followed bash in more detail and had no such check. Its own
+benchmark showed zero hidden errors. An independent review then found commands that
+fail with 1 and that both classifiers called an `answer`: among them
+`git diff --quiet absent /dev/null`, `grep x f 9>&- <&9`, `grep ${!missing}`,
+`pgrep -F /dev/null` and `command set -e; cd absent; grep x f`. The cause was the
+approach: it listed what can go wrong, and the list was incomplete. The allowlist
+replaces it. The commands are now vectors, and `tests/review.test.js` runs them in
+real bash. This does not prove that no other case exists. Please report one if you
+find it.
 
 ## Limits
 
@@ -145,10 +172,14 @@ If all of these parts have the same class, that is the result. If not, it is `un
 - The result is about the program that set the code. In `cat missing | grep x`, `cat`
   fails, but the code 1 comes from `grep`, which got no input. The same holds for
   `$(...)` in an argument. Always read standard error as well.
-- `x=$(grep y f)` is read as the result of `grep`. If `x` is a read-only variable, the
-  assignment itself fails with 1, and exitlore does not notice.
-- `echo`, `true` and `:` are assumed to succeed. `echo` can fail when its output is
-  closed or the disk is full.
+- `x=$(grep y f)` is read as the result of `grep`. If the shell started with a
+  read-only `x`, the assignment itself fails with 1, and exitlore does not notice.
+- The allowlist protects only the class `answer`. A `finding` or an `error` can still
+  name the wrong program, for example after `command set -e`.
+- `answer` relies on the GNU versions of `env`, `nice`, `nohup`, `stdbuf` and
+  `timeout`, which report their own failures with 125. Other versions can use 1.
+- `timeout` 124 and the 125 of a wrapper are read as the code of the wrapper, unless
+  it runs a shell or has `--preserve-status`. A program can return the same number.
 - PowerShell and cmd.exe are not covered. zsh is parsed as far as its syntax agrees
   with bash; the rest gives `unknown`.
 - The checks ran on one Linux system. macOS and BSD notes come from documentation.
@@ -166,7 +197,8 @@ The tests run every vector in both classifiers, compare both on random text, run
 real tools in temporary folders (missing tools are reported as skipped), and run
 random compound commands in bash, dash and zsh. One of these checks that the program
 blamed is the one that set the code. The other runs real `grep`, `diff`, `cmp` and
-`test`, and fails when an `answer` comes together with an error message.
+`test`, and fails when an `answer` comes together with an error message. The commands
+from the independent review run in real bash too.
 
 ## Why this exists
 

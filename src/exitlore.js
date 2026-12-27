@@ -2,6 +2,7 @@
 // python/exitlore/classify.py is a port of this file: change both together.
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse, ParseError } from './parser.js';
+import { unverified } from './verified.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
@@ -10,11 +11,12 @@ function load() {
   const tools = files.map((file) => read(`../data/tools/${file}`));
   const { wrappers } = read('../data/wrappers.json');
   const index = (list) => new Map(list.flatMap((entry) => entry.commands.map((name) => [name, entry])));
-  return { shell: read('../data/shell.json'), tools, wrappers, toolByName: index(tools), wrapperByName: index(wrappers) };
+  return { shell: read('../data/shell.json'), tools, wrappers, verified: read('../data/verified.json'), toolByName: index(tools), wrapperByName: index(wrappers) };
 }
 
 export const data = load();
 const MAX_SHELL_NESTING = 4;
+const MAX_BYTES = 65536;
 // 124 to 127 and everything from 128 up are never reported as an answer.
 const NEVER_ANSWER_FROM = 124;
 const ZSH_KEEPS_STATUS = 'zsh may have stopped at a failed expansion, and then it ends with the code of an earlier command.';
@@ -31,20 +33,22 @@ const undecided = (reason, meaning, program = null) => [candidate(program, 'unkn
 // ---- flags and rules --------------------------------------------------------
 
 function splitSubcommand(tool, args) {
-  if (!tool.subcommands) return { subcommand: null, rest: args };
+  if (!tool.subcommands) return { subcommand: null, rest: args, globals: [] };
   const values = tool.global_value_flags ?? [];
+  const globals = [];
   for (let i = 0; i < args.length; i++) {
     const { text, literal } = args[i];
+    if (text.startsWith('-')) globals.push(text.split('=', 1)[0]);
     if (values.includes(text)) i++;
     else if (text.startsWith('-') || (tool.toolchain_prefix && text.startsWith(tool.toolchain_prefix))) continue;
-    else return { subcommand: literal ? text : null, rest: args.slice(i + 1) };
+    else return { subcommand: literal ? text : null, rest: args.slice(i + 1), globals };
   }
-  return { subcommand: null, rest: [] };
+  return { subcommand: null, rest: [], globals };
 }
 
 // `split` is true when an unquoted expansion could add flags we cannot see.
 function readArguments(tool, subcommand, args) {
-  const values = [...(tool.value_flags ?? []), ...((tool.subcommand_value_flags ?? {})[subcommand] ?? [])];
+  const values = [...(tool.value_flags ?? []), ...(Object.hasOwn(tool.subcommand_value_flags ?? {}, subcommand ?? '') ? tool.subcommand_value_flags[subcommand] : [])];
   const flags = [];
   const operands = [];
   let split = false;
@@ -74,11 +78,16 @@ function readArguments(tool, subcommand, args) {
   return { flags, operands, split };
 }
 
-function applies(rule, subcommand, { flags, operands, split }, args, shell) {
+function applies(rule, subcommand, { flags, operands, split }, args, shell, globalsKnown) {
   const when = rule.when ?? {};
   if (when.subcommand && !when.subcommand.includes(subcommand)) return false;
   if (when.shell && !when.shell.includes(shell)) return false;
   if (when.any_flag && !when.any_flag.some((f) => flags.includes(f))) return false;
+  if (when.every_flag && !when.every_flag.every((f) => flags.includes(f))) return false;
+  if (when.only_flags && !(globalsKnown && flags.every((f) => when.only_flags.includes(f)))) return false;
+  if (when.literal && args.some((w) => !w.literal || w.split || w.glob)) return false;
+  if (when.operands !== undefined && operands.length !== when.operands) return false;
+  if (when.max_operands !== undefined && operands.length > when.max_operands) return false;
   if (when.no_flag) {
     // An unambiguous prefix of a long flag is accepted by many tools.
     const hit = (f) => flags.some((g) => g === f || (g.startsWith('--') && g.length > 4 && f.startsWith(g)));
@@ -87,15 +96,16 @@ function applies(rule, subcommand, { flags, operands, split }, args, shell) {
   if (when.no_text && args.some((w) => !w.literal || when.no_text.some((t) => w.text.includes(t)))) return false;
   if (when.operand_pattern) {
     const first = operands[0];
-    if (!first || !first.literal || !new RegExp(when.operand_pattern).test(first.text)) return false;
+    if (!first || !first.literal || !new RegExp(`^(?:${when.operand_pattern})$`).test(first.text)) return false;
   }
   return true;
 }
 
 function rulesFor(tool, args, shell) {
-  const { subcommand, rest } = splitSubcommand(tool, args);
+  const { subcommand, rest, globals } = splitSubcommand(tool, args);
+  const known = globals.every((flag) => (tool.only_global_flags ?? []).includes(flag));
   const parsed = readArguments(tool, subcommand, rest);
-  return tool.rules.filter((rule) => applies(rule, subcommand, parsed, rest, shell));
+  return tool.rules.filter((rule) => applies(rule, subcommand, parsed, rest, shell, known));
 }
 
 const fromRule = (program, rule, reason) =>
@@ -116,6 +126,7 @@ function programResult(name, args, exit, ctx) {
   if (rule) return fromRule(name, rule, 'rule');
   const general = shellCode(name, exit);
   if (general) return general;
+  if (data.shell.output_only.includes(name)) return undecided('no-rule', `${name} fails only when its output cannot be written.`, name)[0];
   if (tool) return undecided('no-rule', `exitlore has no verified meaning for exit ${exit} of ${name} used this way.`, name)[0];
   return undecided('unknown-program', `exitlore has no data for ${name}.`, name)[0];
 }
@@ -214,9 +225,10 @@ function runWords(words, exit, ctx) {
     const wrapper = data.wrapperByName.get(name);
     if (!wrapper || (wrapper.tool_flags ?? []).includes(args[0]?.text)) return [programResult(name, args, exit, ctx), ...extra];
     const own = wrapper.rules.find((r) => inCodes(r.exit, exit));
-    if (own?.reserved) return [fromRule(name, own, 'wrapper'), ...extra];
     if (own) extra.push(fromRule(name, own, 'wrapper'));
     const skip = skipOptions(wrapper, args);
+    // A shell can set the same code itself, and --preserve-status passes it on.
+    if (own?.reserved && !passesOn(args.slice(0, skip ?? args.length), skip === null ? undefined : args[skip])) return extra;
     if (skip === null) {
       const general = shellCode(name, exit);
       return [...(general ? [general] : undecided('wrapper-options', `exitlore does not know these options of ${name}.`, name)), ...extra];
@@ -225,6 +237,9 @@ function runWords(words, exit, ctx) {
     words = args.slice(skip);
   }
 }
+
+const passesOn = (options, inner) =>
+  options.some((w) => w.text === '--preserve-status') || (inner !== undefined && (!inner.literal || data.shell.shells.includes(programName(inner.text))));
 
 function explicitExit(words, exit) {
   const value = words[1];
@@ -278,15 +293,13 @@ function last(node, exit, ctx) {
   }
   if (node.type === 'pipeline') return pipeline(node, exit, ctx);
   if (node.type === 'andor') {
-    let result = [];
-    node.items.forEach((item, i) => {
-      // After "||" only the right side, or a shell that stopped earlier, can
-      // give a non-zero status. After "&&" either side can.
-      if (item.op === '||') result = node.items.slice(0, i).flatMap((x) => early(x.node, exit, ctx));
-      if (item.op === '&&') result.push(...early(node.items[i - 1].node, exit, ctx));
-      result.push(...last(item.node, exit, ctx));
-    });
-    return result;
+    // After "||" only the right side, or a shell that stopped earlier, can give
+    // a non-zero status. After "&&" either side can.
+    const from = Math.max(0, node.items.findLastIndex((item) => item.op === '||'));
+    return node.items.flatMap((item, i) => [
+      ...(i < node.items.length - 1 ? early(item.node, exit, ctx) : []),
+      ...(i >= from ? last(item.node, exit, ctx) : []),
+    ]);
   }
   if (node.type === 'list') {
     return node.items.flatMap((item, i) => {
@@ -406,13 +419,23 @@ function combine(found, exit) {
   return { ...candidate(program, 'unknown', 'ambiguous', `More than one command could have set the code: ${list}`, { next }), candidates };
 }
 
+// An answer needs a second, stricter reading of the whole command.
+function confirm(result, command, shell) {
+  const doubt = unverified(command, shell, { verified: data.verified, wrapperByName: data.wrapperByName, skipOptions, programName });
+  if (doubt === null) return result;
+  const meaning = `The command contains ${doubt}. Something other than the program named here may have set the code.`;
+  const candidates = [...result.candidates, candidate(null, 'unknown', 'unverified', meaning)];
+  const next = 'Read the output to see what happened.';
+  return { ...candidate(null, 'unknown', 'unverified', `${meaning} If not: ${result.meaning}`, { next }), candidates };
+}
+
 /**
  * Explains an exit code. Never throws.
  * @param {string} command the command string as given to the shell
  * @param {number} exit the exit code, 0 to 255
  * @param {{shell?: string, pipefail?: boolean, errexit?: boolean, nounset?: boolean}} [options]
  */
-export function classify(command, exit, options = {}) {
+export function classify(command, exit, options) {
   const finish = (result) => ({ command, exit, ...result });
   const plain = (...args) => finish({ ...candidate(null, ...args), candidates: [] });
   if (typeof command !== 'string') return plain('unknown', 'invalid-input', 'The command is not a string.');
@@ -420,14 +443,17 @@ export function classify(command, exit, options = {}) {
     return plain('unknown', 'invalid-input', 'The exit code is not an integer from 0 to 255.');
   }
   if (exit === 0) return plain('success', 'success', 'Exit 0. exitlore only explains other codes.');
-  const start = {
-    shell: String(options.shell || 'bash').split('/').pop(),
-    options: { pipefail: !!options.pipefail, errexit: !!options.errexit, nounset: !!options.nounset, failglob: false },
-    nesting: 0,
-  };
+  if (Buffer.byteLength(command) > MAX_BYTES) return plain('unknown', 'too-long', `The command is longer than ${MAX_BYTES} bytes.`);
   let result;
   try {
+    const { shell, pipefail, errexit, nounset } = options ?? {};
+    const start = {
+      shell: (typeof shell === 'string' && shell ? shell : 'bash').split('/').pop(),
+      options: { pipefail: !!pipefail, errexit: !!errexit, nounset: !!nounset, failglob: false },
+      nesting: 0,
+    };
     result = combine(evaluate(command, exit, start), exit);
+    if (result.class === 'answer') result = confirm(result, command, start.shell);
   } catch (error) {
     return plain('unknown', 'internal-error', `exitlore failed on this command: ${error.message}`);
   }

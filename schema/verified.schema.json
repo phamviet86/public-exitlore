@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phamviet86/public-exitlore/main/schema/verified.schema.json",
+  "title": "Names that a command may use when its code is called an answer",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "external_programs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Programs that are not built into bash, dash or zsh, so they cannot end the shell or change its state."
+    },
+    "external_tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The same, for programs that have a file in data/tools/."
+    },
+    "plain_builtins": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Built-in commands that cannot end the shell or change how later commands are read."
+    },
+    "wrappers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Wrappers whose own failures use codes that are never an answer."
+    },
+    "environment_names": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Variables other than lower-case names that may be set in front of a command."
+    }
+  },
+  "required": [
+    "description",
+    "external_programs",
+    "external_tools",
+    "plain_builtins",
+    "wrappers",
+    "environment_names"
+  ],
+  "additionalProperties": false
+}

@@ -34,7 +34,7 @@
           {
             "command": "/usr/bin/test -f missing",
             "exit": 1,
-            "version": "test: unknown",
+            "version": "coreutils 9.4-3ubuntu6.3",
             "platform": "Ubuntu 24.04.5 LTS x64"
           }
         ]

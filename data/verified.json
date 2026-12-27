@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema/verified.schema.json",
+  "description": "What a command may contain when exitlore calls its code an answer. Everything that is not listed here, or in the rules, makes the result unknown.",
+  "external_programs": [
+    "awk", "basename", "cat", "chmod", "column", "comm", "cp", "cut", "date", "df", "dirname", "docker", "du", "file", "gawk", "gzip", "head",
+    "hostname", "id", "join", "kubectl", "ln", "ls", "mkdir", "mv", "nl", "node", "npx", "od", "paste", "pip", "ps", "python", "python3",
+    "readlink", "realpath", "rev", "rm", "sed", "seq", "sleep", "sort", "stat", "tac", "tail", "tar", "tee", "touch", "tr", "tree", "uname",
+    "uniq", "wc", "whoami"
+  ],
+  "external_tools": [
+    "black", "cargo", "cmp", "curl", "diff", "egrep", "eslint", "fgrep", "find", "git", "gmake", "go", "grep", "jq", "make", "mypy", "npm",
+    "pgrep", "pkill", "prettier", "py.test", "pytest", "rg", "ruff", "shellcheck", "terraform", "tsc", "xargs"
+  ],
+  "plain_builtins": ["cd", "echo", "false", "pwd", "true", "which", ":"],
+  "wrappers": ["command", "env", "nice", "nohup", "stdbuf", "time", "timeout"],
+  "environment_names": ["IFS", "LANG", "LANGUAGE", "LC_ALL", "LC_COLLATE", "LC_CTYPE", "LC_MESSAGES", "NO_COLOR", "TZ"]
+}

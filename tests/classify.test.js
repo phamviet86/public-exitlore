@@ -31,9 +31,20 @@ test('never harmless', () => {
 test('bad input gives unknown', () => {
   for (const command of [undefined, null, 5, {}, []]) assert.equal(classify(command, 1).reason, 'invalid-input');
   for (const exit of [undefined, null, '1', 1.5, NaN, -1, 256]) assert.equal(classify('grep x f', exit).reason, 'invalid-input');
+  for (const options of [undefined, null, 5, 'x', { shell: 5 }, { shell: null }]) assert.equal(classify('grep x f', 1, options).class, 'answer');
   assert.equal(classify('('.repeat(5000), 1).class, 'unknown');
   assert.equal(classify('$('.repeat(5000), 1).class, 'unknown');
   assert.equal(classify('"'.repeat(5001), 1).class, 'unknown');
+});
+
+test('long commands stay fast and have a limit', () => {
+  const start = Date.now();
+  for (const piece of ['true || ', 'x && ', 'x; ', 'x | ', '! x || ', '((1)) || ', '$(', '((', '(( $( ', '${x:-', '"$(']) {
+    classify(`${piece.repeat(Math.floor(60000 / piece.length))}grep x f`, 1);
+  }
+  assert.ok(Date.now() - start < 20000, `${Date.now() - start} ms`);
+  assert.equal(classify(`grep x ${'f'.repeat(65536)}`, 1).reason, 'too-long');
+  assert.equal(classify(`grep x ${'\u00e9'.repeat(32765)}`, 1).reason, 'too-long');
 });
 
 test('random text never breaks the classifier', () => {
@@ -62,6 +73,7 @@ test('the Python port gives the same results', () => {
   const inputs = vectors.map((v) => [v.command, v.exit, v.options]);
   for (let i = 0; i < 8000; i++) {
     const options = { shell: rng.pick(['bash', 'zsh', 'dash']), pipefail: rng.int(2) === 1, errexit: rng.int(2) === 1, nounset: rng.int(2) === 1 };
+    if (i % 4 === 0) inputs.push([`${'${x:-'.repeat(i / 4)}a${'}'.repeat(i / 4)}`.slice(0, 9000), 1, {}]);
     inputs.push([garbage(rng), rng.pick([1, 1, 1, 2, 4, 126, 137]), options]);
   }
   const script = 'import json,sys\nfrom exitlore import classify\nprint(json.dumps([classify(c, e, **o) for c, e, o in json.load(sys.stdin)]))';
@@ -78,6 +90,7 @@ test('command line', () => {
   assert.equal(JSON.parse(cli('explain', '--exit', '2', '--json', '--', 'grep x f').stdout).class, 'error');
   assert.match(cli('list').stdout, /grep-no-match/);
   assert.equal(cli('explain', '--', 'grep x f').status, 2);
+  for (const code of ['256', '999', '-1', 'x', '1.5']) assert.equal(cli('explain', `--exit=${code}`, '--', 'grep x f').status, 2, code);
   assert.equal(cli('explain', '--exit', '1', '--', 'grep', 'x').status, 2);
   assert.equal(cli().status, 2);
 });

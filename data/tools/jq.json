@@ -26,14 +26,38 @@
           "-e",
           "--exit-status"
         ],
-        "no_flag": [
-          "-f",
-          "--from-file"
-        ],
         "no_text": [
           "halt",
           "import",
           "include"
+        ],
+        "literal": true,
+        "only_flags": [
+          "-e",
+          "--exit-status",
+          "-r",
+          "--raw-output",
+          "-c",
+          "--compact-output",
+          "-n",
+          "--null-input",
+          "-s",
+          "--slurp",
+          "-S",
+          "--sort-keys",
+          "-M",
+          "--monochrome-output",
+          "-C",
+          "--color-output",
+          "-a",
+          "--ascii-output",
+          "-j",
+          "--join-output",
+          "-R",
+          "--raw-input",
+          "--arg",
+          "--tab",
+          "--indent"
         ]
       },
       "class": "answer",
@@ -61,20 +85,11 @@
         "any_flag": [
           "-e",
           "--exit-status"
-        ],
-        "no_flag": [
-          "-f",
-          "--from-file"
-        ],
-        "no_text": [
-          "halt",
-          "import",
-          "include"
         ]
       },
-      "class": "answer",
-      "meaning": "With -e: the filter produced no output at all.",
-      "next": "Check whether the input or the selection was empty.",
+      "class": "unknown",
+      "meaning": "With -e, jq 1.7 gives 4 when the filter produced no output at all. jq 1.6 gives 4 when the input is not valid JSON. The code settles nothing without the version.",
+      "next": "Read standard error: a parse error is reported there.",
       "docs": "https://jqlang.org/manual/",
       "evidence": {
         "method": "run",
@@ -164,6 +179,6 @@
     }
   ],
   "platform_notes": {
-    "versions": "Checked on 1.7. A filter can choose any code with halt_error. Filters that contain \"halt\", load a module, come from a file or are built at run time therefore get no answer."
+    "versions": "Checked on 1.6 and 1.7: with -e and input that is not valid JSON, 1.6 gives 4 and 1.7 gives 5. With -e and no output, 1.6 gives 0 and 1.7 gives 4."
   }
 }

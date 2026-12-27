@@ -135,12 +135,21 @@
         "names"
       ],
       "additionalProperties": false
+    },
+    "output_only": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Commands that fail only when their output cannot be written."
     }
   },
   "required": [
     "shells",
     "program_directories",
     "always_zero",
+    "output_only",
     "explicit_exit",
     "state_changers",
     "codes",

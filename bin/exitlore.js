@@ -26,7 +26,7 @@ function explain(args) {
     allowPositionals: true,
     options: { exit: { type: 'string' }, shell: { type: 'string' }, pipefail: flag, errexit: flag, nounset: flag, json: flag },
   });
-  if (!/^[0-9]{1,3}$/.test(values.exit ?? '')) throw new Error('--exit needs a number from 0 to 255');
+  if (!/^[0-9]{1,3}$/.test(values.exit ?? '') || Number(values.exit) > 255) throw new Error('--exit needs a number from 0 to 255');
   if (positionals.length !== 1) throw new Error('give the command as one quoted string after "--"');
   const result = classify(positionals[0], Number(values.exit), values);
   if (values.json) return console.log(JSON.stringify(result, null, 2));

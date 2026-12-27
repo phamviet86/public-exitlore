@@ -33,9 +33,13 @@ const text = `# Benchmark
 
 Written by \`node scripts/benchmark.js\`. Do not edit by hand.
 
-The vectors were written by this project, and exitlore is tested against the same
-vectors, so its zeros show that the tests pass. They are not an independent score.
-The useful part is what simple name matching gets wrong on the same commands.
+**Read the zeros with care.** An earlier version of this file also showed zero hidden
+errors for exitlore. An independent review then found real failures with code 1 that
+exitlore called an answer, in both classifiers. \`tests/review-cases.json\` holds 35 such
+commands: 30 from the review and 5 found while fixing them. The vectors were written
+by this project and did not contain those cases. They do now, and the classifier accepts only constructs on an allowlist, but the zeros still show no more
+than that the tests pass. They are not an independent score. The useful part is what
+simple name matching gets wrong on the same commands.
 
 - ${vectors.length} vectors with a non-zero code, of which ${answers} expect \`answer\`.
 - ${never.length} pairs of command and code from \`vectors/never-harmless.json\`.

@@ -227,6 +227,13 @@ class Parser:
         word.risk = True
 
     def dollar(self, word, quoted):
+        self.depth += 1
+        if self.depth > MAX_DEPTH:
+            self.fail("nested too deeply")
+        self.expansion(word, quoted)
+        self.depth -= 1
+
+    def expansion(self, word, quoted):
         following = self.at(1)
         scratch = Word()
         if self.has("$(("):

@@ -7,6 +7,9 @@
   "summary": "Infrastructure as code.",
   "subcommands": true,
   "single_dash_long": true,
+  "only_global_flags": [
+    "-chdir"
+  ],
   "rules": [
     {
       "id": "terraform-plan-changes",
@@ -20,6 +23,22 @@
         "any_flag": [
           "-detailed-exitcode",
           "--detailed-exitcode"
+        ],
+        "literal": true,
+        "only_flags": [
+          "-detailed-exitcode",
+          "--detailed-exitcode",
+          "-input",
+          "-no-color",
+          "-out",
+          "-var",
+          "-var-file",
+          "-lock",
+          "-lock-timeout",
+          "-refresh",
+          "-target",
+          "-parallelism",
+          "-compact-warnings"
         ]
       },
       "class": "answer",

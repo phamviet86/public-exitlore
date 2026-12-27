@@ -11,6 +11,13 @@
       "exit": [
         1
       ],
+      "when": {
+        "literal": true,
+        "only_flags": [
+          "-a"
+        ],
+        "operands": 1
+      },
       "class": "answer",
       "meaning": "At least one name was not found in PATH.",
       "next": "The program is not installed or not in PATH.",
@@ -21,7 +28,7 @@
           {
             "command": "which no-such-program",
             "exit": 1,
-            "version": "which: Usage: /usr/bin/which [-as] args",
+            "version": "debianutils 5.17build1",
             "platform": "Ubuntu 24.04.5 LTS x64"
           }
         ]
@@ -43,7 +50,7 @@
   ],
   "platform_notes": {
     "debian": "Checked: 1 when a name is missing, 2 for a bad option.",
-    "gnu": "GNU which counts the names that were not found. This was not checked here.",
+    "gnu": "GNU which returns the number of names that were not found: https://manpages.debian.org/bookworm/gnu-which/which.gnu.1.en.html. This was not checked here.",
     "busybox": "Checked on 1.36.1: 1 for a missing name."
   }
 }

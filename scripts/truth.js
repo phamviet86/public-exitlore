@@ -45,9 +45,12 @@ export function runCase({ needs, setup, command, version: wanted }) {
   }
 }
 
-const VERSION_ARGUMENTS = { go: 'version', terraform: 'version', dash: null };
+const VERSION_ARGUMENTS = { go: 'version', terraform: 'version' };
+// These have no --version option, or only the one of the shell.
+const PACKAGES = { dash: 'dash', '/usr/bin/test': 'coreutils', which: 'debianutils' };
 export function version(program) {
-  if (program === 'dash') return spawnSync('bash', ['-c', "dpkg-query -W -f='dash ${Version}' dash"], { encoding: 'utf8' }).stdout || 'dash';
+  const item = PACKAGES[program];
+  if (item) return spawnSync('dpkg-query', ['-W', '-f=${Package} ${Version}', item], { encoding: 'utf8' }).stdout || `${program}: version not known`;
   const result = spawnSync(program, [VERSION_ARGUMENTS[program] ?? '--version'], { encoding: 'utf8', env: environment });
   const lines = `${result.stdout}${result.stderr}`.split('\n').filter(Boolean);
   const line = program === 'shellcheck' ? lines.find((l) => l.startsWith('version:')) : lines[0];

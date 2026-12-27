@@ -9,8 +9,10 @@ import re
 from pathlib import Path
 
 from .parser import ParseError, parse
+from .verified import unverified
 
 MAX_SHELL_NESTING = 4
+MAX_BYTES = 65536
 # 124 to 127 and everything from 128 up are never reported as an answer.
 NEVER_ANSWER_FROM = 124
 ZSH_KEEPS_STATUS = (
@@ -42,6 +44,7 @@ def load_data():
             "shell": read(root / "shell.json"),
             "tools": tools,
             "wrappers": wrappers,
+            "verified": read(root / "verified.json"),
             "tool_by_name": {name: tool for tool in tools for name in tool["commands"]},
             "wrapper_by_name": {name: wrapper for wrapper in wrappers for name in wrapper["commands"]},
         }
@@ -81,19 +84,22 @@ class Context:
 
 def split_subcommand(tool, args):
     if not tool.get("subcommands"):
-        return None, args
+        return None, args, []
     values = tool.get("global_value_flags", [])
+    found = []
     prefix = tool.get("toolchain_prefix")
     i = 0
     while i < len(args):
         text = args[i].text
+        if text.startswith("-"):
+            found.append(text.split("=", 1)[0])
         if text in values:
             i += 2
         elif text.startswith("-") or (prefix and text.startswith(prefix)):
             i += 1
         else:
-            return (text if args[i].literal else None), args[i + 1 :]
-    return None, []
+            return (text if args[i].literal else None), args[i + 1 :], found
+    return None, [], found
 
 
 def read_arguments(tool, subcommand, args):
@@ -126,13 +132,23 @@ def read_arguments(tool, subcommand, args):
     return flags, operands, split
 
 
-def applies(rule, subcommand, flags, operands, split, args, shell):
+def applies(rule, subcommand, flags, operands, split, args, shell, globals_known):
     when = rule.get("when", {})
     if "subcommand" in when and subcommand not in when["subcommand"]:
         return False
     if "shell" in when and shell not in when["shell"]:
         return False
     if "any_flag" in when and not any(f in flags for f in when["any_flag"]):
+        return False
+    if "every_flag" in when and not all(f in flags for f in when["every_flag"]):
+        return False
+    if "only_flags" in when and not (globals_known and all(f in when["only_flags"] for f in flags)):
+        return False
+    if when.get("literal") and any(not w.literal or w.split or w.glob for w in args):
+        return False
+    if "operands" in when and len(operands) != when["operands"]:
+        return False
+    if "max_operands" in when and len(operands) > when["max_operands"]:
         return False
     if "no_flag" in when:
         # An unambiguous prefix of a long flag is accepted by many tools.
@@ -144,15 +160,16 @@ def applies(rule, subcommand, flags, operands, split, args, shell):
     if "no_text" in when and any(not w.literal or any(t in w.text for t in when["no_text"]) for w in args):
         return False
     if "operand_pattern" in when:
-        if not operands or not operands[0].literal or not re.search(when["operand_pattern"], operands[0].text):
+        if not operands or not operands[0].literal or not re.fullmatch(when["operand_pattern"], operands[0].text):
             return False
     return True
 
 
 def rules_for(tool, args, shell):
-    subcommand, rest = split_subcommand(tool, args)
+    subcommand, rest, found = split_subcommand(tool, args)
+    known = all(flag in tool.get("only_global_flags", []) for flag in found)
     flags, operands, split = read_arguments(tool, subcommand, rest)
-    return [r for r in tool["rules"] if applies(r, subcommand, flags, operands, split, rest, shell)]
+    return [r for r in tool["rules"] if applies(r, subcommand, flags, operands, split, rest, shell, known)]
 
 
 def from_rule(program, rule, reason):
@@ -181,6 +198,8 @@ def program_result(name, args, code, ctx):
     general = shell_code(name, code)
     if general:
         return general
+    if name in load_data()["shell"]["output_only"]:
+        return undecided("no-rule", f"{name} fails only when its output cannot be written.", name)[0]
     if tool:
         meaning = f"exitlore has no verified meaning for exit {code} of {name} used this way."
         return undecided("no-rule", meaning, name)[0]
@@ -309,11 +328,13 @@ def run_words(words, code, ctx):
         if not wrapper or (args and args[0].text in wrapper.get("tool_flags", [])):
             return [program_result(name, args, code, ctx)] + extra
         own = next((r for r in wrapper["rules"] if in_codes(r["exit"], code)), None)
-        if own and own["reserved"]:
-            return [from_rule(name, own, "wrapper")] + extra
         if own:
             extra.append(from_rule(name, own, "wrapper"))
         skip = skip_options(wrapper, args)
+        # A shell can set the same code itself, and --preserve-status passes it on.
+        inner = args[skip] if skip is not None and skip < len(args) else None
+        if own and own["reserved"] and not passes_on(args[:skip], inner):
+            return extra
         if skip is None:
             general = shell_code(name, code)
             meaning = f"exitlore does not know these options of {name}."
@@ -321,6 +342,12 @@ def run_words(words, code, ctx):
         if skip >= len(args):
             return [program_result(name, args, code, ctx)] + extra
         words = args[skip:]
+
+
+def passes_on(options, inner):
+    if any(w.text == "--preserve-status" for w in options):
+        return True
+    return inner is not None and (not inner.literal or program_name(inner.text) in load_data()["shell"]["shells"])
 
 
 def explicit_exit(words, code):
@@ -391,15 +418,16 @@ def last(node, code, ctx):
     if kind == "pipeline":
         return pipeline(node, code, ctx)
     if kind == "andor":
+        # After "||" only the right side, or a shell that stopped earlier, can
+        # give a non-zero status. After "&&" either side can.
+        items = node["items"]
+        start = max((i for i, item in enumerate(items) if item["op"] == "||"), default=0)
         result = []
-        for i, item in enumerate(node["items"]):
-            # After "||" only the right side, or a shell that stopped earlier,
-            # can give a non-zero status. After "&&" either side can.
-            if item["op"] == "||":
-                result = [c for x in node["items"][:i] for c in early(x["node"], code, ctx)]
-            if item["op"] == "&&":
-                result += early(node["items"][i - 1]["node"], code, ctx)
-            result += last(item["node"], code, ctx)
+        for i, item in enumerate(items):
+            if i < len(items) - 1:
+                result += early(item["node"], code, ctx)
+            if i >= start:
+                result += last(item["node"], code, ctx)
         return result
     if kind == "list":
         result = []
@@ -536,6 +564,19 @@ def combine(found, code):
     return {**candidate(program, "unknown", "ambiguous", meaning, next=advice), "candidates": candidates}
 
 
+def confirm(result, command, shell):
+    """An answer needs a second, stricter reading of the whole command."""
+    data = load_data()
+    doubt = unverified(command, shell, data["verified"], data["wrapper_by_name"], skip_options, program_name)
+    if doubt is None:
+        return result
+    meaning = f"The command contains {doubt}. Something other than the program named here may have set the code."
+    candidates = result["candidates"] + [candidate(None, "unknown", "unverified", meaning)]
+    advice = "Read the output to see what happened."
+    full = f"{meaning} If not: {result['meaning']}"
+    return {**candidate(None, "unknown", "unverified", full, next=advice), "candidates": candidates}
+
+
 def classify(command, exit, shell="bash", pipefail=False, errexit=False, nounset=False):
     """Explains an exit code and returns a dict. Never raises."""
 
@@ -548,9 +589,14 @@ def classify(command, exit, shell="bash", pipefail=False, errexit=False, nounset
         return plain("unknown", "invalid-input", "The exit code is not an integer from 0 to 255.")
     if exit == 0:
         return plain("success", "success", "Exit 0. exitlore only explains other codes.")
+    if len(command.encode("utf-8", "surrogatepass")) > MAX_BYTES:
+        return plain("unknown", "too-long", f"The command is longer than {MAX_BYTES} bytes.")
+    shell = (shell if isinstance(shell, str) and shell else "bash").split("/")[-1]
     options = {"pipefail": bool(pipefail), "errexit": bool(errexit), "nounset": bool(nounset), "failglob": False}
     try:
-        result = combine(evaluate(command, exit, str(shell or "bash").split("/")[-1], options, 0), exit)
+        result = combine(evaluate(command, exit, shell, options, 0), exit)
+        if result["class"] == "answer":
+            result = confirm(result, command, shell)
     except Exception as error:  # a wrong explanation must never break the caller
         return plain("unknown", "internal-error", f"exitlore failed on this command: {error!r}")
     if result["class"] == "answer" and exit >= NEVER_ANSWER_FROM:

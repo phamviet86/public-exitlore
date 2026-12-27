@@ -5,12 +5,33 @@
     "cmp"
   ],
   "summary": "Compare files byte by byte.",
+  "value_flags": [
+    "-n",
+    "-i",
+    "--bytes",
+    "--ignore-initial"
+  ],
   "rules": [
     {
       "id": "cmp-differ",
       "exit": [
         1
       ],
+      "when": {
+        "only_flags": [
+          "-s",
+          "-l",
+          "-b",
+          "-n",
+          "-i",
+          "--silent",
+          "--quiet",
+          "--verbose",
+          "--print-bytes",
+          "--bytes",
+          "--ignore-initial"
+        ]
+      },
       "class": "answer",
       "meaning": "The files differ.",
       "next": "Use the result as the answer.",

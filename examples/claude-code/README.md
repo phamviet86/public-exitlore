@@ -7,6 +7,10 @@ non-zero code that exitlore can explain:
 exitlore: exit 1 is "answer". No line was selected. Next: Report that nothing matched. Do not retry the same search.
 ```
 
+When the command also printed something, the hook does not state an answer. It says
+that the code can be an ordinary answer and asks to check the output. The line holds
+only texts from the data set. Nothing is copied from the command or its output.
+
 ## Install
 
 1. Clone this repository. The hook needs Node.js 22 or later.
@@ -30,7 +34,7 @@ exitlore: exit 1 is "answer". No line was selected. Next: Report that nothing ma
 3. Try the hook without Claude Code:
 
    ```sh
-   echo '{"hook_event_name":"PostToolUseFailure","tool_name":"Bash","tool_input":{"command":"/usr/bin/grep -c zzz /etc/hosts"},"error":"Exit code 1\n0"}' |
+   echo '{"hook_event_name":"PostToolUseFailure","tool_name":"Bash","tool_input":{"command":"/usr/bin/grep -q zzz /etc/hosts"},"error":"Exit code 1"}' |
      node examples/claude-code/exitlore-hook.js
    ```
 
@@ -46,8 +50,9 @@ The [hooks reference](https://code.claude.com/docs/en/hooks), read in December
 
 The [tools reference](https://code.claude.com/docs/en/tools-reference) says that
 exit 1 of `grep`, `rg`, `egrep`, `fgrep`, `find`, `diff`, `test`, `[`, `git diff`
-and `git grep` already counts as a valid result. By that description those calls
-do not reach this hook, and they need no explanation.
+and `git grep` can be accepted as a valid result. By that description such calls do
+not reach this hook. This is not guaranteed for every form of these commands: see the
+issues linked in the main README.
 
 ## What was not tested
 

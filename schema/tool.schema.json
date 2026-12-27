@@ -120,7 +120,37 @@
               "operand_pattern": {
                 "type": "string",
                 "minLength": 1,
-                "description": "The first operand is literal and matches this regular expression."
+                "description": "The first operand is literal, and this regular expression matches all of it."
+              },
+              "every_flag": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "All of these flags are present."
+              },
+              "only_flags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Every flag that is present is in this list. Rules of class \"answer\" need it, so that an unchecked flag gives unknown."
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "No argument contains an expansion."
+              },
+              "operands": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Exactly this many operands."
+              },
+              "max_operands": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "At most this many operands."
               }
             },
             "required": [],
@@ -170,6 +200,14 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "only_global_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Rules with \"only_flags\" also need every flag before the subcommand to be in this list."
     }
   },
   "required": [

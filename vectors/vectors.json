@@ -2253,6 +2253,70 @@
     "class": "unknown",
     "reason": "invalid-input"
    }
+  },
+  {
+   "command": "jq -e .error f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "jq -ef prog.jq f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "jq -e \"$filter\" f.json",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "jq",
+    "class": "unknown",
+    "reason": "no-rule"
+   }
+  },
+  {
+   "command": "cat missing | grep zz",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": "grep",
+    "class": "answer",
+    "reason": "rule"
+   }
+  },
+  {
+   "command": "echo $((n/0)); grep zz f",
+   "exit": 7,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
+  },
+  {
+   "command": "set -o pipefail; grep zz f",
+   "exit": 2,
+   "options": {
+    "shell": "dash"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "ambiguous"
+   }
   }
  ]
 }

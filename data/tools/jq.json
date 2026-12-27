@@ -22,13 +22,18 @@
         1
       ],
       "when": {
-        "no_text": [
-          "halt",
-          "error"
-        ],
         "any_flag": [
           "-e",
           "--exit-status"
+        ],
+        "no_flag": [
+          "-f",
+          "--from-file"
+        ],
+        "no_text": [
+          "halt",
+          "import",
+          "include"
         ]
       },
       "class": "answer",
@@ -53,13 +58,18 @@
         4
       ],
       "when": {
-        "no_text": [
-          "halt",
-          "error"
-        ],
         "any_flag": [
           "-e",
           "--exit-status"
+        ],
+        "no_flag": [
+          "-f",
+          "--from-file"
+        ],
+        "no_text": [
+          "halt",
+          "import",
+          "include"
         ]
       },
       "class": "answer",
@@ -154,6 +164,6 @@
     }
   ],
   "platform_notes": {
-    "versions": "Checked on 1.7. A filter can choose any code with halt_error, so filters that contain \"halt\" or \"error\", or that are built at run time, get no answer."
+    "versions": "Checked on 1.7. A filter can choose any code with halt_error. Filters that contain \"halt\", load a module, come from a file or are built at run time therefore get no answer."
   }
 }

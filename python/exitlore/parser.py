@@ -375,7 +375,9 @@ class Parser:
             self.blank()
             if self.re(BANG):
                 self.pos += 1
-                negated = not negated
+                if negated:
+                    self.fail('"! !" is not supported')  # zsh rejects it
+                negated = True
             elif self.re(TIME):
                 self.pos += 4
                 self.blank()

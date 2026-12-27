@@ -306,7 +306,9 @@ function pipeline(node, exit, ctx) {
     const stages = ctx.options.pipefail ? node.stages : node.stages.slice(-1);
     return stages.flatMap((stage) => last(stage, exit, ctx));
   }
-  const aborts = node.stages.flatMap((stage) => early(stage, exit, ctx));
+  // In zsh a pattern without a match gives 1 even after "!".
+  const pattern = expansionRisk(node.stages[node.stages.length - 1], exit, ctx, ctx.shell === 'zsh');
+  const aborts = [...node.stages.flatMap((stage) => early(stage, exit, ctx)), ...pattern];
   return exit === 1 ? [...negated(node.stages[node.stages.length - 1], ctx), ...aborts] : aborts;
 }
 

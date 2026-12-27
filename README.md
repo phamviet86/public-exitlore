@@ -32,7 +32,7 @@ exitlore never runs the command. It only reads the text.
 | `data/wrappers.json` | Programs that run another program, such as `env`, `sudo` and `timeout` |
 | `data/shell.json` | Codes that belong to the shell: 126, 127 and 128+n |
 | `schema/` | JSON Schema for the data and the vectors |
-| `vectors/` | 224 test cases for any implementation, and a never-harmless list |
+| `vectors/` | 230 test cases for any implementation, and a never-harmless list |
 | `src/`, `bin/` | Classifier and command line in JavaScript (Node.js 22, no dependencies) |
 | `python/exitlore/` | The same classifier in Python 3.10 or later (standard library) |
 | `examples/claude-code/` | Hook that adds one line of context to a failed command |
@@ -142,6 +142,9 @@ If all of these parts have the same class, that is the result. If not, it is `un
   returns 127, although it was found.
 - Aliases, functions and variables from outside the command string are not visible.
   If `grep` is an alias for something else, the result is about the real `grep`.
+- The result is about the program that set the code. In `cat missing | grep x`, `cat`
+  fails, but the code 1 comes from `grep`, which got no input. The same holds for
+  `$(...)` in an argument. Always read standard error as well.
 - `echo`, `true` and `:` are assumed to succeed. `echo` can fail when its output is
   closed or the disk is full.
 - PowerShell and cmd.exe are not covered. zsh is parsed as far as its syntax agrees
@@ -159,7 +162,9 @@ npm test
 
 The tests run every vector in both classifiers, compare both on random text, run the
 real tools in temporary folders (missing tools are reported as skipped), and run
-random compound commands in bash, dash and zsh to check which program set the code.
+random compound commands in bash, dash and zsh. One of these checks that the program
+blamed is the one that set the code. The other runs real `grep`, `diff`, `cmp` and
+`test`, and fails when an `answer` comes together with an error message.
 
 ## Why this exists
 

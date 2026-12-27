@@ -6,13 +6,13 @@ The vectors were written by this project, and exitlore is tested against the sam
 vectors, so its zeros show that the tests pass. They are not an independent score.
 The useful part is what simple name matching gets wrong on the same commands.
 
-- 221 vectors with a non-zero code, of which 87 expect `answer`.
+- 227 vectors with a non-zero code, of which 89 expect `answer`.
 - 112 pairs of command and code from `vectors/never-harmless.json`.
 
-| Method | Ordinary answers shown as failures (of 87) | Hidden errors | Hidden findings | Undecided shown as harmless | Never-harmless pairs called harmless (of 112) |
+| Method | Ordinary answers shown as failures (of 89) | Hidden errors | Hidden findings | Undecided shown as harmless | Never-harmless pairs called harmless (of 112) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| First word of the command | 66 | 1 | 0 | 18 | 3 |
-| First word after the last separator (semicolon, pipe, and, or) | 58 | 1 | 0 | 24 | 3 |
+| First word of the command | 68 | 1 | 0 | 18 | 3 |
+| First word after the last separator (semicolon, pipe, and, or) | 59 | 1 | 0 | 24 | 3 |
 | exitlore | 0 | 0 | 0 | 0 | 0 |
 
 The two simple methods treat exit 1 as harmless for `grep`, `egrep`, `fgrep`, `rg`, `find`, `diff`, `test`, `[`, `git diff`, `git grep` and

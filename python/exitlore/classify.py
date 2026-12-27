@@ -423,6 +423,8 @@ def pipeline(node, code, ctx):
         stages = node["stages"] if ctx.options["pipefail"] else node["stages"][-1:]
         return [c for stage in stages for c in last(stage, code, ctx)]
     aborts = [c for stage in node["stages"] for c in early(stage, code, ctx)]
+    # In zsh a pattern without a match gives 1 even after "!".
+    aborts += expansion_risk(node["stages"][-1], code, ctx, ctx.shell == "zsh")
     return negated(node["stages"][-1], ctx) + aborts if code == 1 else aborts
 
 

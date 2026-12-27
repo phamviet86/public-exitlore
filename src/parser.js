@@ -345,7 +345,8 @@ class Parser {
       this.blank();
       if (this.re(/!(?=[ \t\n(])/y)) {
         this.pos++;
-        negated = !negated;
+        if (negated) this.fail('"! !" is not supported'); // zsh rejects it
+        negated = true;
       } else if (this.re(/time(?=[ \t])/y)) {
         this.pos += 4;
         this.blank();

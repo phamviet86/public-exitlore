@@ -203,7 +203,7 @@ class Reader {
       if (name === 'test' || name === '[' || text === '[[') return this.condition(text, args);
       if (verified.external_tools.includes(name) || verified.external_programs.includes(name) || text.includes('/')) return;
       if (verified.plain_builtins.includes(text) && !wrapped) return;
-      if (text === 'type' && !wrapped) return;
+      if (text === 'type' && !wrapped && !args.some((w) => w.text.startsWith('-'))) return; // zsh: a bad option gives 1
       if (text === 'printf' && !wrapped && args.length && args[0].literal && !args[0].text.startsWith('-')) return;
       if (text === 'set' && !wrapped && this.options(args)) return;
       if (text === 'exit' && !wrapped && args.length === 1 && /^[0-9]{1,3}$/.test(args[0].text)) return;

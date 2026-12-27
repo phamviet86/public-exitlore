@@ -3117,6 +3117,28 @@
     "class": "unknown",
     "reason": "unverified"
    }
+  },
+  {
+   "command": "type -v node",
+   "exit": 1,
+   "options": {
+    "shell": "zsh"
+   },
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
+  },
+  {
+   "command": "type -v node",
+   "exit": 1,
+   "options": {},
+   "expect": {
+    "program": null,
+    "class": "unknown",
+    "reason": "unverified"
+   }
   }
  ]
 }

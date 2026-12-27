@@ -10,7 +10,7 @@ by this project and did not contain those cases. They do now, and the classifier
 than that the tests pass. They are not an independent score. The useful part is what
 simple name matching gets wrong on the same commands.
 
-- 306 vectors with a non-zero code, of which 86 expect `answer`.
+- 308 vectors with a non-zero code, of which 86 expect `answer`.
 - 147 pairs of command and code from `vectors/never-harmless.json`.
 
 | Method | Ordinary answers shown as failures (of 86) | Hidden errors | Hidden findings | Undecided shown as harmless | Never-harmless pairs called harmless (of 147) |

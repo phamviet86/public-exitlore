@@ -33,7 +33,7 @@ exitlore never runs the command. It only reads the text.
 | `data/shell.json` | Codes that belong to the shell: 126, 127 and 128+n |
 | `data/verified.json` | Programs, wrappers and variables that a command may contain when its code is called an answer |
 | `schema/` | JSON Schema for the data and the vectors |
-| `vectors/` | 309 test cases for any implementation, and a never-harmless list |
+| `vectors/` | 311 test cases for any implementation, and a never-harmless list |
 | `src/`, `bin/` | Classifier and command line in JavaScript (Node.js 22, no dependencies) |
 | `python/exitlore/` | The same classifier in Python 3.10 or later (standard library) |
 | `examples/claude-code/` | Hook that adds one line of context to a failed command |

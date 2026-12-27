@@ -245,8 +245,10 @@ class Reader:
                 return self.condition(text, args)
             if name in verified["external_tools"] or name in verified["external_programs"] or "/" in text:
                 return
-            if not wrapped and (text in verified["plain_builtins"] or text == "type"):
+            if not wrapped and text in verified["plain_builtins"]:
                 return
+            if text == "type" and not wrapped and not any(w.text.startswith("-") for w in args):
+                return  # zsh: a bad option gives 1
             if text == "printf" and not wrapped and args and args[0].literal and not args[0].text.startswith("-"):
                 return
             if text == "set" and not wrapped and self.options(args):
